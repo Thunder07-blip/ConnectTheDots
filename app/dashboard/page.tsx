@@ -134,10 +134,10 @@ function DashboardBody({ d }: { d: Dashboard }) {
         <div className="h-[560px]"><ConceptGraph plan={d.plan} minimap onPick={() => { location.href = "/learn"; }} /></div>
       </CardSpotlight>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-3">
         <CardSpotlight className="p-5 lg:col-span-1">
           <div className="mb-4 flex items-center gap-2 font-medium"><CircleCheck className="size-4 text-emerald-300" /> Mastery</div>
-          <ScrollArea className="h-80 pr-3">
+          <ScrollArea className="max-h-80 pr-3 [&>[data-slot=scroll-area-viewport]]:max-h-80">
             <ul className="space-y-1.5">
               {d.mastery.map(m => (
                 <li key={m.id} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-white/[0.03]">
@@ -153,7 +153,7 @@ function DashboardBody({ d }: { d: Dashboard }) {
         </CardSpotlight>
         <CardSpotlight className="p-5">
           <div className="mb-4 flex items-center gap-2 font-medium"><CircleAlert className="size-4 text-amber-300" /> Recent misconceptions</div>
-          <ScrollArea className="h-80 pr-3">
+          <ScrollArea className="max-h-80 pr-3 [&>[data-slot=scroll-area-viewport]]:max-h-80">
             <ul className="space-y-2.5">
               {d.misconceptions.map((m, i) => (
                 <li key={i} className="rounded-xl border border-amber-300/15 bg-amber-300/[0.04] p-3">
@@ -167,7 +167,7 @@ function DashboardBody({ d }: { d: Dashboard }) {
         </CardSpotlight>
         <CardSpotlight className="p-5">
           <div className="mb-4 flex items-center gap-2 font-medium"><Activity className="size-4 text-cyan-300" /> Activity</div>
-          <ScrollArea className="h-80 pr-3">
+          <ScrollArea className="max-h-80 pr-3 [&>[data-slot=scroll-area-viewport]]:max-h-80">
             <ol className="relative space-y-3 border-l border-white/[0.07] pl-4">
               {d.activity.map((a, i) => (
                 <li key={i} className="relative">

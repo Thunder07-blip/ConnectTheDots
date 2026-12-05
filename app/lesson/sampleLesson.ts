@@ -22,6 +22,7 @@ export const SELF_ATTENTION: Lesson = {
   persona: "rahul_verma",
   blocks: [
     { t: "p", text: "Step 1 of 6: Connect to what you know. You have verified that every token becomes a vector. Today we let those vectors look at each other." },
+    { t: "p", text: "Each match score is a scaled dot product, $s_{ij} = \\frac{q_i \\cdot k_j}{\\sqrt{d_k}}$, so a Query and a Key pointing the same way score high." },
     { t: "connect", known: ["Embeddings", "Vector spaces"], target: "Self-attention", limit: "Attention is not cosine similarity between raw embeddings. The model first learns separate projections (Query, Key, Value)." },
     { t: "illustration", id: "ill-1", title: "The picture", template: "attention_spotlight", alt: "In 'The animal didn't cross the road because it was tired', the word 'it' attends mostly to 'animal'.", caption: "Which earlier word does “it” point to? Attention computes that for every token at once." },
     { t: "levels", active: 1 },

@@ -101,8 +101,8 @@ export function TutorPanel({ tab, setTab }: { tab: string; setTab: (t: string) =
       <div className="border-b border-white/[0.06] p-2">
         <TabsList className="grid w-full grid-cols-3 bg-white/[0.03]">
           <TabsTrigger value="tutor" className="gap-1.5 text-xs"><MessagesSquare className="size-3.5" />Tutor</TabsTrigger>
-          <TabsTrigger value="trace" className="gap-1.5 text-xs"><Activity className="size-3.5" />Trace{traces.length > 0 && <span className="rounded bg-white/10 px-1 font-mono text-[10px]">{traces.length}</span>}</TabsTrigger>
           <TabsTrigger value="map" className="gap-1.5 text-xs"><MapIcon className="size-3.5" />Map</TabsTrigger>
+          <TabsTrigger value="trace" className="gap-1.5 text-xs"><Activity className="size-3.5" />How it works</TabsTrigger>
         </TabsList>
       </div>
       <TabsContent value="tutor" className="mt-0 min-h-0 flex-1"><Chat /></TabsContent>

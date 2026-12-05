@@ -42,9 +42,15 @@ export function Onboarding() {
   const [catalogue, setCatalogue] = useState<{ concepts: ConceptLite[]; goals: ConceptLite[] } | null>(null);
   const [query, setQuery] = useState("");
 
-  useEffect(() => { api.concepts().then(setCatalogue).catch(() => setCatalogue({ concepts: [], goals: [] })); }, []);
+  useEffect(() => {
+    let alive = true;
+    const load = (n: number) => api.concepts().then(c => alive && setCatalogue(c))
+      .catch(() => { if (alive && n < 4) setTimeout(() => load(n + 1), 1500 * (n + 1)); else if (alive) setCatalogue({ concepts: [], goals: [] }); });
+    void load(0);
+    return () => { alive = false; };
+  }, []);
   const persona = previewPersona(profile);
-  const goalName = catalogue?.concepts.find(c => c.id === goal)?.name ?? "Transformer Architecture";
+  const goalName = catalogue?.concepts.find(c => c.id === goal)?.name ?? (goal.includes("_") ? "Transformer Architecture" : goal);
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q || !catalogue) return [];
@@ -141,9 +147,10 @@ export function Onboarding() {
                 <p className="mt-2 text-muted-foreground">Pick a goal. The prerequisite graph will work out everything in between.</p>
                 <div className="relative mt-6">
                   <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search all 190 concepts…"
+                  <Input value={query} onChange={e => setQuery(e.target.value)} placeholder="Type any ML topic, or search 190 concepts…"
+                    onKeyDown={e => { if (e.key === "Enter" && query.trim()) { setGoal(results[0]?.id ?? query.trim()); setQuery(""); } }}
                     className="h-12 rounded-2xl border-white/10 bg-white/[0.03] pl-11 text-[15px]" />
-                  {results.length > 0 && (
+                  {query.trim().length > 1 && (
                     <div className="absolute inset-x-0 top-14 z-20 overflow-hidden rounded-2xl border border-white/10 bg-popover/95 p-1.5 shadow-2xl backdrop-blur-xl">
                       {results.map(c => (
                         <button key={c.id} onClick={() => { setGoal(c.id); setQuery(""); }}
@@ -151,6 +158,13 @@ export function Onboarding() {
                           <span>{c.name}</span><span className="text-xs text-muted-foreground">{c.domain}</span>
                         </button>
                       ))}
+                      {!results.some(c => c.name.toLowerCase() === query.trim().toLowerCase()) && (
+                        <button onClick={() => { setGoal(query.trim()); setQuery(""); }}
+                          className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-indigo-200 hover:bg-white/[0.06]">
+                          <Sparkles className="size-4" /> Learn “{query.trim()}”
+                          <span className="ml-auto text-xs text-muted-foreground">your own topic</span>
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -172,7 +186,11 @@ export function Onboarding() {
                   {!catalogue && Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-[88px] animate-pulse rounded-2xl border border-white/5 bg-white/[0.02]" />)}
                 </div>
                 {catalogue && !catalogue.goals.some(g => g.id === goal) && (
-                  <p className="mt-4 text-sm text-muted-foreground">Selected: <span className="font-medium text-foreground">{goalName}</span></p>
+                  <div className="mt-4 flex items-center gap-3 rounded-xl border border-indigo-400/30 bg-indigo-400/[0.08] px-4 py-3 text-sm">
+                    <Check className="size-4 text-indigo-300" />
+                    <span className="text-muted-foreground">Selected:</span> <span className="font-medium text-foreground">{goalName}</span>
+                    <button onClick={() => setGoal("transformer_architecture")} className="ml-auto text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Change</button>
+                  </div>
                 )}
               </section>
             )}
@@ -180,7 +198,7 @@ export function Onboarding() {
             {step === 2 && (
               <section>
                 <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">How do you like to learn?</h2>
-                <p className="mt-2 text-muted-foreground">This picks your tutor and the depth lessons start at. You can change both any time.</p>
+                <p className="mt-2 text-muted-foreground">Pick a starting depth. You can change it, and your tutor, any time.</p>
                 <div className="mt-6">
                   <div className="mb-2.5 text-xs uppercase tracking-wider text-muted-foreground">Preferred depth</div>
                   <div className="grid gap-2 sm:grid-cols-3">
@@ -192,7 +210,13 @@ export function Onboarding() {
                     ))}
                   </div>
                 </div>
-                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                <details className="group mt-6 rounded-xl border border-white/10 bg-white/[0.02] open:bg-transparent">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+                    <span>More options <span className="text-xs">(optional · maths, programming, learning style)</span></span>
+                    <ArrowRight className="size-4 transition-transform group-open:rotate-90" />
+                  </summary>
+                  <div className="px-4 pb-4">
+                <div className="mt-2 grid gap-6 sm:grid-cols-2">
                   {([["math_level", "Maths comfort", Brain], ["programming_level", "Programming", Code2]] as const).map(([k, label, Icon]) => (
                     <div key={k}>
                       <div className="mb-2.5 flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground"><Icon className="size-3.5" />{label}</div>
@@ -216,6 +240,8 @@ export function Onboarding() {
                     ))}
                   </div>
                 </div>
+                  </div>
+                </details>
                 <motion.div key={persona} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                   className="mt-7 flex items-center gap-4 rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.04] to-transparent p-4 lg:hidden">
                   <PersonaAvatar id={persona} size="lg" />
