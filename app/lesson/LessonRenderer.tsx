@@ -115,7 +115,7 @@ function CodeCard({ title, code }: { title: string; code: string }) {
   const [copied, setCopied] = useState(false);
   const html = useMemo(() => highlight(code), [code]);
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a12]">
+    <div className="dark-island overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a12]">
       <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-2.5">
         <span className="flex gap-1.5"><i className="size-2.5 rounded-full bg-rose-400/70" /><i className="size-2.5 rounded-full bg-amber-300/70" /><i className="size-2.5 rounded-full bg-emerald-400/70" /></span>
         <span className="ml-2 truncate font-mono text-xs text-muted-foreground">{title}</span>

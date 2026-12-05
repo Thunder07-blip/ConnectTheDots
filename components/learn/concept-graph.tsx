@@ -5,6 +5,7 @@ import { Background, Controls, Handle, MiniMap, Position, ReactFlow, ReactFlowPr
 import "@xyflow/react/dist/style.css";
 import type { Plan } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/lib/theme";
 
 const W = 184, H = 46;
 export const STATE_STYLE: Record<string, { cls: string; dot: string; label: string }> = {
@@ -54,6 +55,7 @@ export function ConceptGraph(props: {
 function ConceptGraphInner({ plan, completed = [], current, onPick, className, minimap = false, focus = false }: {
   plan: Plan; completed?: string[]; current?: string | null; onPick?: (id: string) => void; className?: string; minimap?: boolean; focus?: boolean;
 }) {
+  const [theme] = useTheme();
   const { nodes, edges } = useMemo(() => {
     const g = new dagre.graphlib.Graph();
     g.setGraph({ rankdir: "LR", nodesep: 18, ranksep: 64, marginx: 20, marginy: 20 });
@@ -82,7 +84,7 @@ function ConceptGraphInner({ plan, completed = [], current, onPick, className, m
   return (
     <div className={cn("h-full w-full", className)}>
       <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={{ padding: 0.15 }} minZoom={0.15} maxZoom={1.6}
-        nodesDraggable={false} nodesConnectable={false} proOptions={{ hideAttribution: true }} colorMode="dark"
+        nodesDraggable={false} nodesConnectable={false} proOptions={{ hideAttribution: true }} colorMode={theme}
         onNodeClick={(_, n) => onPick?.(n.id)} className="!bg-transparent">
         {focus && <FocusCurrent current={current} nodes={nodes} />}
         <Background gap={22} size={1} color="rgba(255,255,255,0.07)" />

@@ -2,17 +2,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { GraduationCap, LayoutDashboard, Sparkles } from "lucide-react";
+import { GraduationCap, LayoutDashboard } from "lucide-react";
 import { api } from "@/lib/api";
 import type { Health } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { GitHubMark, Logo } from "./brand";
+import { ThemeToggle } from "@/lib/theme";
 
 const NAV = [
   { href: "/learn", label: "Learn", icon: GraduationCap },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/lesson", label: "Visuals", icon: Sparkles },
 ];
 
 export function useHealth() {
@@ -77,6 +77,7 @@ export function SiteHeader({ className }: { className?: string }) {
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <StatusPill health={health} />
+          <ThemeToggle />
           <a href="https://github.com/Thunder07-blip/ConnectTheDots" target="_blank" rel="noreferrer"
             className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block" aria-label="GitHub repository">
             <GitHubMark className="size-5" />
