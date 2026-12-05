@@ -137,3 +137,12 @@ python -m pytest -q backend graph_engine/files/test_graph_engine.py   # GRAPH_JS
 ```
 
 Endpoints: `POST /api/start`, `/api/diagnostic/answer`, `/api/lesson`, `/api/check`, `/api/followup`, `/api/persona`; `GET /api/plan/{id}`, `/api/why/{id}/{concept}`, `/api/resolve`.
+
+### Running frontend + backend together
+
+```bash
+uvicorn backend.main:app --port 8000   # terminal 1
+npm run dev                            # terminal 2 -> http://localhost:3000
+```
+
+Next.js proxies `/api/*` to `BACKEND_URL` (default `http://localhost:8000`). If `/api/health` answers, the demo switches to **live mode** (real path from the graph, diagnostics, lessons, checks, follow-ups, map updates); otherwise it falls back to the scripted demo.

@@ -10,6 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from . import config as _config  # noqa: F401  (puts graph_engine on sys.path first)
 from graph_engine import GraphEngine
 
 from .config import Settings
@@ -86,6 +87,9 @@ def create_app(orch: Optional[Orchestrator] = None) -> FastAPI:
     @app.get("/health")
     def health():
         return {"ok": True, "llm": o().jobs.llm.name, "concepts": len(o().engine)}
+
+    @app.get("/api/health")
+    def api_health(): return health()
 
     @app.get("/api/resolve")
     def resolve(q: str):

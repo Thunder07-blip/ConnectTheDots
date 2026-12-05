@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ind);outline-of
 .bar{height:6px;background:var(--ind2);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ind);transition:width .5s}
 small{color:var(--mute);font-size:12px}
-.graph{list-style:none;margin:18px 0 8px;padding:0;position:relative}
+.side .graph{max-height:60vh;overflow-y:auto;list-style:none;margin:18px 0 8px;padding:0;position:relative}
 .graph:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;border-left:2px dashed var(--line)}
 .g button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:18px 1fr;column-gap:12px;width:100%;padding:8px 8px 8px 0;cursor:pointer;border-radius:10px;position:relative}
 .g button:disabled{cursor:default}

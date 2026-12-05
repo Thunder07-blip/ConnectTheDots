@@ -7,6 +7,7 @@ import json
 import random
 from typing import Any, Dict, List, Optional
 
+from . import config as _config  # noqa: F401
 from graph_engine import GraphEngine, LearnerState, Mastery
 
 from .jobs import Jobs
@@ -95,7 +96,7 @@ class Orchestrator:
         s["state"] = state.to_dict()
         self.store.add_evidence(learner_id, q["concept_id"], "diagnostic", {"choice": choice, "correct": ok})
         self.store.save_learner(learner_id, s)
-        return {"correct": ok, "remaining": len(s["pending"]), "plan": self._plan(s).to_frontend()}
+        return {"correct": ok, "correct_index": q["correct"], "remaining": len(s["pending"]), "plan": self._plan(s).to_frontend()}
 
     def get_plan(self, learner_id: str) -> Dict[str, Any]:  # P6 resume = reload + replan
         s = self._session(learner_id)
@@ -165,7 +166,7 @@ class Orchestrator:
         self.store.save_learner(learner_id, s)
         plan = self._plan(s)
         nxt = plan.next_step(s["completed"])
-        return {"correct": ok, "feedback": blk["right"] if ok else blk["wrong"],
+        return {"correct": ok, "correct_index": blk["correct"], "feedback": blk["right"] if ok else blk["wrong"],
                 "concept_level": level.name.lower(), "offer_persona_switch": s["misses"] >= 2,
                 "next_concept": nxt.concept_id if nxt else None, "plan": plan.to_frontend()}
 
