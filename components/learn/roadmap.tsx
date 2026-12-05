@@ -62,7 +62,7 @@ export function Roadmap({ onPicked }: { onPicked?: () => void }) {
                                 : s.is_target ? <Target className="size-3.5 text-cyan-300" /> : <span className="size-1.5 rounded-full bg-white/25" />}
                             </span>
                             <span className={cn("min-w-0 flex-1 truncate", isDone && "text-muted-foreground")}>{s.name}</span>
-                            <span className="font-mono text-[10px] text-muted-foreground/60">{s.index}</span>
+                            <span className="w-5 shrink-0 text-right font-mono text-[10px] tabular-nums text-muted-foreground/60">{s.index}</span>
                           </button>
                         </HoverCardTrigger>
                         <HoverCardContent side="right" align="start" className="w-80 border-white/10 bg-popover/95 backdrop-blur-xl">

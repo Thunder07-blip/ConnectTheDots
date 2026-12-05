@@ -51,7 +51,7 @@ export function HeroGraph() {
             <motion.path d={d} fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth={1.5}
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.2 + i * 0.08 }} />
             <motion.path d={d} fill="none" stroke="url(#hg-edge)" strokeWidth={2.2} strokeLinecap="round"
-              animate={{ pathLength: on ? 1 : 0, opacity: on ? 1 : 0 }} transition={{ duration: 0.7, ease: "easeInOut" }} />
+              initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: on ? 1 : 0, opacity: on ? 1 : 0 }} transition={{ duration: 0.7, ease: "easeInOut" }} />
             {on && (
               <circle r={3} fill="#e0e7ff">
                 <animateMotion dur="1.6s" repeatCount="indefinite" path={d} />

@@ -38,7 +38,7 @@ export function TraceList({ steps }: { steps: TraceStep[] }) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className={cn("truncate font-mono text-xs", s.ok ? "text-zinc-200" : "text-rose-300")}>{s.name}</span>
-                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground">{fmt(s.ms)}</span>
+                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">{fmt(s.ms)}</span>
                 </div>
                 {extra.length > 0 && <div className="truncate text-[11px] text-muted-foreground">{extra.join(" · ")}</div>}
                 {s.error && <div className="truncate text-[11px] text-rose-300/80">{s.error}</div>}
@@ -68,8 +68,8 @@ export function TraceTimeline({ traces }: { traces: TraceEntry[] }) {
         return (
           <div key={t.id}>
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-sm font-medium"><Database className="size-3.5 text-indigo-300" />{t.label}</span>
-              <span className="text-[11px] text-muted-foreground">{llm} LLM call{llm === 1 ? "" : "s"} · {fmt(total)}</span>
+              <span className="flex min-w-0 items-center gap-1.5 text-sm font-medium"><Database className="size-3.5 shrink-0 text-indigo-300" /><span className="truncate">{t.label}</span></span>
+              <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{llm} LLM call{llm === 1 ? "" : "s"} · {fmt(total)}</span>
             </div>
             <TraceList steps={t.steps} />
           </div>
