@@ -12,12 +12,16 @@ from typing import Any, Dict, List, Optional
 class Store:
     def __init__(self, path: str = ":memory:"):
         self.db = sqlite3.connect(path, check_same_thread=False)
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
+        if path != ":memory:":
+            self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("PRAGMA synchronous=NORMAL")
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS learners(id TEXT PRIMARY KEY, data TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS lessons(key TEXT PRIMARY KEY, data TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS evidence(id INTEGER PRIMARY KEY AUTOINCREMENT, learner_id TEXT,
                 concept_id TEXT, kind TEXT, data TEXT, at TEXT);
+            CREATE INDEX IF NOT EXISTS evidence_learner ON evidence(learner_id);
         """)
 
     def _get(self, sql: str, args=()):
@@ -37,6 +41,12 @@ class Store:
     def save_learner(self, lid: str, data: Dict[str, Any]) -> None:
         self._put("INSERT INTO learners(id,data) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data",
                   (lid, json.dumps(data)))
+
+    def delete_learner(self, lid: str) -> None:
+        with self.lock:
+            self.db.execute("DELETE FROM learners WHERE id=?", (lid,))
+            self.db.execute("DELETE FROM evidence WHERE learner_id=?", (lid,))
+            self.db.commit()
 
     def get_lesson(self, key: str) -> Optional[Dict[str, Any]]:
         return self._get("SELECT data FROM lessons WHERE key=?", (key,))
