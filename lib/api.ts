@@ -7,6 +7,20 @@ export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
+/** Called when the server no longer knows this learner, so the app can restart onboarding instead of erroring. */
+let lostLearnerHandler: (() => void) | null = null;
+export const onLostLearner = (fn: () => void) => { lostLearnerHandler = fn; };
+
+/** Turns server/transport errors into messages a learner can act on. Raw details never reach the UI. */
+function friendly(status: number, detail: string): string {
+  if (status === 0) return "Can't reach the tutor right now. Check your connection and try again.";
+  if (status === 404) return "That item isn't available any more.";
+  if (status === 422) return "Something in that request wasn't valid. Please try again.";
+  if (status === 429 || status === 503) return "The AI tutor is busy right now. Please try again in a moment.";
+  if (status >= 500) return "Something went wrong on our side. Please try again.";
+  return detail || "Something went wrong. Please try again.";
+}
+
 async function call<T>(url: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   let r: Response;
   try {
@@ -19,12 +33,13 @@ async function call<T>(url: string, body?: unknown, signal?: AbortSignal): Promi
     });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
-    throw new ApiError(0, "Can't reach the tutor service. Is the backend running?");
+    throw new ApiError(0, friendly(0, ""));
   }
   if (!r.ok) {
     let detail = `${r.status}`;
     try { const j = await r.json(); detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail ?? j); } catch { /* not json */ }
-    throw new ApiError(r.status, detail);
+    if (r.status === 404 && /unknown learner/i.test(detail)) lostLearnerHandler?.();
+    throw new ApiError(r.status, friendly(r.status, detail));
   }
   return r.json() as Promise<T>;
 }

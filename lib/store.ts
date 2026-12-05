@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import { toast } from "sonner";
 import type { LessonBlock } from "@/app/lesson/schema";
-import { api, ApiError, LEARNER_KEY, newLearnerId } from "./api";
+import { api, ApiError, LEARNER_KEY, newLearnerId, onLostLearner } from "./api";
 import type { DiagQ, Depth, Learner, LessonRes, Persona, Plan, Profile, StartRes, TraceStep } from "./types";
 
 export type Phase = "boot" | "onboarding" | "starting" | "diagnostic" | "reveal" | "workspace";
@@ -66,6 +66,13 @@ export const useLearn = create<State & Actions>()((set, get) => {
   const say = (m: Omit<ChatMsg, "id">) => { const id = seq++; set(s => ({ chat: [...s.chat, { ...m, id }] })); return id; };
   const patchMsg = (id: number, m: Partial<ChatMsg>) => set(s => ({ chat: s.chat.map(x => (x.id === id ? { ...x, ...m } : x)) }));
 
+  onLostLearner(() => {
+    if (typeof window !== "undefined") localStorage.removeItem(LEARNER_KEY);
+    if (get().phase === "onboarding") return;
+    set({ learnerId: newLearnerId(), phase: "onboarding", plan: null, lesson: null, lessonError: null, lessonLoading: null, chat: [], chatBusy: false });
+    toast.message("Let's set up your path again", { description: "Your previous session ended. It only takes a few seconds." });
+  });
+
   return {
     learnerId: "", phase: "boot", llm: "", goal: null, plan: null, learner: { concepts: {} }, completed: [], persona: null,
     depth: "intuition", startInfo: null, diagnostic: [], diagIndex: 0, diagScore: { right: 0, total: 0 }, lesson: null,
@@ -86,6 +93,7 @@ export const useLearn = create<State & Actions>()((set, get) => {
         if (!p.pending.length) void get().openLesson(p.current ?? undefined);
       } catch (e) {
         if (e instanceof ApiError && e.status === 404) { localStorage.removeItem(LEARNER_KEY); set({ learnerId: newLearnerId(), phase: "onboarding" }); }
+        else if (get().phase === "onboarding") { /* already recovered */ }
         else { set({ learnerId: saved, phase: "onboarding" }); toast.error(errMsg(e)); }
       }
     },
