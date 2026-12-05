@@ -1,0 +1,6 @@
+.venv
+node_modules
+.next
+backend/ctd.sqlite3*
+*.sqlite3-*
+.env

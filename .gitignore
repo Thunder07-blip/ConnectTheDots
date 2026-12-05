@@ -30,3 +30,4 @@ venv/
 
 # Local env (keep the example)
 !.env.example
+.env*

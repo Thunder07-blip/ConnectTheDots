@@ -39,7 +39,7 @@ def _flag(name: str, default: bool) -> bool:
 class Settings:
     graph_json: Path = field(default_factory=lambda: Path(os.getenv("GRAPH_JSON", ROOT / "graph" / "graph.json")))
     personas_json: Path = field(default_factory=lambda: ROOT / "personas" / "personas.json")
-    db_path: str = field(default_factory=lambda: os.getenv("CTD_DB", str(ROOT / "backend" / "ctd.sqlite3")))
+    db_path: str = field(default_factory=lambda: os.getenv("CTD_DB", "/tmp/ctd.sqlite3" if os.getenv("VERCEL") else str(ROOT / "backend" / "ctd.sqlite3")))
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", "") or os.getenv("GOOGLE_API_KEY", ""))
     # Tiers are configuration. Defaults are Flash-class models that work on the free tier.
     fast_model: str = field(default_factory=lambda: os.getenv("GEMINI_FAST_MODEL", "gemini-2.5-flash"))
