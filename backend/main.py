@@ -19,7 +19,9 @@ from .jobs import Jobs
 from .llm import FakeLLM, GeminiLLM, LLMError
 from .orchestrator import NotFound, Orchestrator
 from .retriever import Retriever
-from .store import Store
+import os
+
+from .store import Store, make_store
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("ctd")
@@ -36,7 +38,7 @@ def build_orchestrator(settings: Optional[Settings] = None, llm=None, store: Opt
     else:
         log.info("LLM: offline generator (set GEMINI_API_KEY in .env to use Gemini)")
     jobs = Jobs(llm, engine, personas, Retriever(engine))
-    return Orchestrator(engine, jobs, store or Store(s.db_path), personas,
+    return Orchestrator(engine, jobs, store or make_store(s.db_path, os.getenv("DATABASE_URL", "")), personas,
                         prefetch=s.prefetch and llm.name == "gemini", max_diagnostic=s.max_diagnostic)
 
 

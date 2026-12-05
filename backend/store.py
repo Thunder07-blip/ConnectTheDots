@@ -63,3 +63,60 @@ class Store:
             rows = self.db.execute("SELECT concept_id,kind,data,at FROM evidence WHERE learner_id=? ORDER BY id",
                                    (lid,)).fetchall()
         return [{"concept_id": r[0], "kind": r[1], "data": json.loads(r[2]), "at": r[3]} for r in rows]
+
+
+class PgStore(Store):
+    """PostgreSQL store (Neon on Vercel) with the same interface, so learners survive across serverless
+    instances. Selected automatically when DATABASE_URL is set. Reconnects once if a pooled connection dropped."""
+
+    def __init__(self, url: str):
+        import psycopg  # imported lazily: only needed when DATABASE_URL is set
+        self._psycopg, self.url, self.lock = psycopg, url, threading.RLock()
+        self._conn = None
+        self._exec("""
+            CREATE TABLE IF NOT EXISTS learners(id TEXT PRIMARY KEY, data TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS lessons(key TEXT PRIMARY KEY, data TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS evidence(id BIGSERIAL PRIMARY KEY, learner_id TEXT,
+                concept_id TEXT, kind TEXT, data TEXT, at TEXT);
+            CREATE INDEX IF NOT EXISTS evidence_learner ON evidence(learner_id);
+        """)
+
+    def _connection(self):
+        if self._conn is None or self._conn.closed:
+            self._conn = self._psycopg.connect(self.url, autocommit=True, connect_timeout=10, prepare_threshold=None)
+        return self._conn
+
+    def _exec(self, sql: str, args=(), fetch: str = ""):
+        sql = sql.replace("?", "%s")
+        with self.lock:
+            for attempt in (0, 1):
+                try:
+                    cur = self._connection().execute(sql, args or None)
+                    return cur.fetchone() if fetch == "one" else cur.fetchall() if fetch == "all" else None
+                except self._psycopg.OperationalError:
+                    self._conn = None
+                    if attempt:
+                        raise
+
+    def _get(self, sql: str, args=()):
+        row = self._exec(sql, args, "one")
+        return json.loads(row[0]) if row else None
+
+    def _put(self, sql: str, args) -> None:
+        self._exec(sql, args)
+
+    def delete_learner(self, lid: str) -> None:
+        self._exec("DELETE FROM learners WHERE id=?", (lid,))
+        self._exec("DELETE FROM evidence WHERE learner_id=?", (lid,))
+
+    def put_lesson(self, key: str, lesson: Dict[str, Any]) -> None:
+        self._exec("INSERT INTO lessons(key,data) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET data=excluded.data",
+                   (key, json.dumps(lesson)))
+
+    def evidence(self, lid: str) -> List[Dict[str, Any]]:
+        rows = self._exec("SELECT concept_id,kind,data,at FROM evidence WHERE learner_id=? ORDER BY id", (lid,), "all")
+        return [{"concept_id": r[0], "kind": r[1], "data": json.loads(r[2]), "at": r[3]} for r in rows]
+
+
+def make_store(db_path: str, database_url: str = "") -> Store:
+    return PgStore(database_url) if database_url else Store(db_path)
