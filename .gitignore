@@ -24,3 +24,9 @@ pnpm-debug.log*
 __pycache__/
 *.sqlite3
 .pytest_cache/
+*.sqlite3-*
+.venv/
+venv/
+
+# Local env (keep the example)
+!.env.example
