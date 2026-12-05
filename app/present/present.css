@@ -106,7 +106,7 @@
 /* diagrams */
 .px-svg{display:block;width:100%;height:auto;max-height:62vh}
 .px-svg.sq{max-width:440px;margin:0 auto}
-.px-svg.tall{max-height:74vh}
+.px-svg.tall{max-height:82vh}
 .px-dl{font:700 15px var(--display),system-ui,sans-serif;fill:var(--ink)}
 .px-ds{font:12.5px var(--body),system-ui,sans-serif;fill:var(--mute)}
 .px-dt{font:500 14px var(--body),system-ui,sans-serif;fill:var(--ink)}
@@ -115,7 +115,7 @@
 .px-hit.on rect{filter:drop-shadow(0 3px 6px rgba(20,33,61,.25))}
 .px-readout{text-align:center;margin-top:6px;font-size:15px;overflow-x:auto}
 .px-ds2{font-size:13px;color:var(--mute);margin-top:4px}
-.px-tf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.px-tf{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;align-items:start}
 .px-tfdesc{background:#f7f9fd;border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:0}
 .px-tfdesc .px-rich{font-size:14.5px}
 .px-pipe{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}

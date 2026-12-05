@@ -87,7 +87,7 @@ export default function Page() {
           <span>ConnectTheDots AI</span>
         </a>
         <nav className="lp-links" aria-label="Sections">
-          <a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#how">How it works</a><a href="#impact">Impact</a>
+          <a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#how">How it works</a><a href="#impact">Impact</a><a href="/present">Presentation</a>
         </nav>
         <button className="lp-btn lp-sm" onClick={start}>Try the demo</button>
       </header>

@@ -133,7 +133,7 @@ function Attention() {
       <Box x={540} y={168} w={360} h={58} fill="#fff" stroke={MUTE} label="score every hᵢ against sₜ₋₁" sub="eₜ,ᵢ = vᵀ tanh(W sₜ₋₁ + U hᵢ),  αₜ = softmax(eₜ)" fs={14} />
       <Arrow d="M600 290 C 560 270, 540 250, 560 228" c="arM" w={1.3} />
       <Arrow d="M538 205 C 460 210, 420 228, 380 232" c="arM" w={1.3} dash />
-      <text x={455} y={250} textAnchor="middle" className="px-ds">weights</text>
+      <text x={470} y={198} textAnchor="middle" className="px-ds">weights</text>
     </svg>
   );
 }

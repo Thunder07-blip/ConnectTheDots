@@ -13,6 +13,88 @@ type Intent = { re: RegExp; section?: string; text: string; follow: string[] };
 
 const INTENTS: Intent[] = [
   {
+    re: /feed.?forward network do translation|normal (feed.?forward|network)|chain rule/i, section: "intro",
+    text: r`A feed-forward network maps a **fixed-size** input to a **fixed-size** output. Translation breaks that twice: the source length $n$ varies, and the target length $m$ varies too and is not known in advance.
+
+The fix is to never predict the whole output at once. The chain rule of probability writes the joint exactly as a product of next-token conditionals:
+
+$$
+p(y_{1:m}\mid x)=\prod_{t=1}^{m}p(y_t\mid y_{<t},x)
+$$
+
+Each factor is just a classification over the vocabulary, so the decoder is "a classifier called $m$ times with growing context". Emitting $\langle\text{eos}\rangle$ is how the model chooses $m$.`,
+    follow: ["Is the encoder just compressing the input like a zip file?", "What is teacher forcing, simply?"],
+  },
+  {
+    re: /future tokens|not allowed to see/i, section: "masks",
+    text: r`Because at inference time the future **does not exist yet** — the decoder generates it. If during training position $t$ could see $y_t$ (which sits in the decoder input at position $t+1$ under teacher forcing), it would simply copy it: perfect training loss, useless model.
+
+The **causal mask** enforces this: scores for $j>i$ get $-\infty$, so after softmax their weight is exactly $0$. The *encoder* has no such rule — the whole input is known, so it attends bidirectionally.`,
+    follow: ["Why use minus infinity instead of zero?", "What is teacher forcing, simply?"],
+  },
+  {
+    re: /label smoothing/i, section: "training",
+    text: r`Label smoothing trains against $q=(1-\varepsilon)\,\text{one-hot}+\varepsilon/|\mathcal V|$ (the Transformer used $\varepsilon=0.1$).
+
+- **Perplexity gets worse** because the model is explicitly taught never to put probability $1$ on the reference token — it keeps $\varepsilon$ of the mass spread out, so $-\log p(y^\star)$ can't reach $0$.
+- **BLEU gets better** because a less over-confident model ranks alternatives more sensibly, which helps beam search and generalisation.
+
+In short, it trades a little likelihood for better-calibrated, more robust decoding.`,
+    follow: ["What is exposure bias?", "How does beam search work?"],
+  },
+  {
+    re: /dot vs additive|which (score|attention) should/i, section: "attention",
+    text: r`- **Additive** (Bahdanau): $v_a^{\top}\tanh(W_a s + U_a h)$ — a small MLP; works when $s$ and $h$ have different sizes; slightly better at small dimension in early experiments.
+- **Dot / scaled dot** (Luong, Transformer): $s^{\top}h/\sqrt{d_k}$ — just a matrix multiply, so it is much faster and more memory-efficient on GPUs.
+
+Today, use **scaled dot-product** with learned $Q$/$K$ projections. The $\sqrt{d_k}$ scaling removes the main advantage additive attention had at large dimensions.`,
+    follow: ["Why divide by the square root of d_k?", "What exactly is cross-attention?"],
+  },
+  {
+    re: /columns? (need|sum)|almost no weight|column/i, section: "alignment",
+    text: r`Each **row** of the alignment matrix is a softmax over source positions, so rows sum to $1$. **Columns** have no such constraint:
+
+- a source word can feed several target words (one German compound → three English words), so its column sums above $1$;
+- a source word can be dropped (an article with no equivalent), so its column is near $0$.
+
+A column with almost no weight across all rows is a red flag for **under-translation** — the word was probably skipped. Coverage models (Tu et al., 2016) penalise exactly that.`,
+    follow: ["Show me the alignment matrix", "How is the attention weight different from a prediction probability?"],
+  },
+  {
+    re: /keys and values different|separate projections|why (three|q,? ?k,? ?v)/i, section: "crossattn",
+    text: r`Because "where to look" and "what to retrieve" are different jobs.
+
+- **Keys** are matched against queries — they decide the weights $\alpha$.
+- **Values** are what gets blended — they decide the output $\sum_i\alpha_i v_i$.
+
+In the worked example $k_1$ and $k_3$ got identical weight $0.401$, yet contributed very different values $[1,0]$ and $[3,1]$. With one shared projection the model couldn't make a token *easy to find* without also changing *what it says*.`,
+    follow: ["Work through cross-attention with numbers", "What exactly is cross-attention?"],
+  },
+  {
+    re: /decoder layer have more|more parameters/i, section: "shapes",
+    text: r`It has **two** attention blocks instead of one: masked self-attention **and** cross-attention, each with four $d\times d$ matrices ($W^Q,W^K,W^V,W^O$), plus one extra LayerNorm:
+
+$$
+P_{\text{dec}}-P_{\text{enc}} = (4d^2+4d) + 2d = 1{,}050{,}624+1{,}024 = 1{,}051{,}648
+$$
+
+which is exactly $4{,}204{,}032-3{,}152{,}384$.`,
+    follow: ["How many parameters does it have?", "Walk me through the tensor shapes"],
+  },
+  {
+    re: /embeddings? by sqrt|multiply embeddings|weight tying|tie/i, section: "code",
+    text: r`- **Embedding scale $\times\sqrt{d_{\text{model}}}$:** embeddings are initialised small, while sinusoidal positional encodings lie in $[-1,1]$. Scaling by $\sqrt{512}\approx22.6$ keeps token identity from being drowned out by position.
+- **Weight tying:** the output projection reuses the target embedding matrix, $W_o = E_y$. It saves $|\mathcal V|\cdot d$ parameters (≈18.9M for a 37k vocabulary at $d=512$) and tends to improve quality, since "which vector means *chat*" is learned once for both reading and writing.`,
+    follow: ["How many parameters does it have?", "Show the PyTorch code"],
+  },
+  {
+    re: /path length|cheaper than (an )?rnn/i, section: "compare",
+    text: r`**Maximum path length** = how many steps a signal must travel to connect two positions. RNN: $O(n)$; self-attention: $O(1)$ — every token sees every other in one layer. Shorter paths make long-range dependencies easier to learn.
+
+**Cost:** self-attention is $O(n^2d)$ per layer vs $O(nd^2)$ for an RNN, so attention is cheaper whenever $n<d$ — e.g. sentences under 512 tokens at $d=512$ — and it has no sequential dependency, so it parallelises across positions.`,
+    follow: ["Where does the quadratic cost come from?", "What is the KV cache?"],
+  },
+  {
     re: /cross.?attention|queries come from|where do (the )?(q|queries|keys|values)/i, section: "transformer",
     text: r`Cross-attention is the bridge between the two halves. It is ordinary scaled dot-product attention, but the inputs come from **different sequences**:
 
@@ -188,7 +270,7 @@ Self-attention is cheaper whenever $n<d$ (most sentences with $d=512$), and cruc
     follow: ["What is the KV cache?", "Summarise the whole topic"],
   },
   {
-    re: /softmax|probabilit(y|ies) (vs|or) weight|attention weight/i, section: "attention",
+    re: /softmax|probabilit(y|ies) (vs|or) weight|attention weight|orthogonal|20%|prediction probability/i, section: "attention",
     text: r`Softmax turns any real-valued scores into a distribution: $\alpha_i = e^{z_i}/\sum_j e^{z_j}$, all positive, summing to $1$.
 
 In the **output layer** those numbers are predictions: "probability the next token is *chat*". In **attention** they are *mixing weights*: "how much of $v_i$ goes into this context vector". Same function, different role.
@@ -284,7 +366,7 @@ export function localAnswer(q: string, current: Section): TutorAnswer {
     const s = SECTIONS.find(x => x.id === id)!;
     return { text: `Opening **${s.title}**. ${s.hero?.caption ?? ""}`, section: s.id, follow: s.ask ?? [], source: "local" };
   }
-  if (/code|pytorch|implement/i.test(text)) {
+  if (/\bcode\b|pytorch|implement/i.test(text)) {
     const s = SECTIONS.find(x => x.id === "code")!;
     return { text: `Here is the core of it — the full file is on the **${s.title}** slide.\n\n~~~python\n${s.code!.code.slice(s.code!.code.indexOf("class Seq2SeqTransformer"), s.code!.code.indexOf("# ---- one")).trim()}\n~~~`, section: s.id, follow: ["Why multiply embeddings by sqrt(d)?", "What does weight tying save?"], source: "local" };
   }

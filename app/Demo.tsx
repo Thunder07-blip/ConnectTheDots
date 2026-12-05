@@ -98,7 +98,7 @@ export default function Demo() {
           <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden><path d="M6 18 20 6l14 12" className="bl" /><circle cx="6" cy="18" r="4" className="d1" /><circle cx="20" cy="6" r="4" className="d2" /><circle cx="34" cy="18" r="4" className="d3" /></svg>
           <div><h1>ConnectTheDots AI</h1><span>Learn anything by connecting what you already know</span></div>
         </div>
-        <div className="topr"><span className="demo">Interactive demo · scripted responses</span><button className="ghost" onClick={reset}>Restart demo</button></div>
+        <div className="topr"><span className="demo">Interactive demo · scripted responses</span><a className="ghost" href="/present" style={{ textDecoration: "none" }}>Presentation</a><button className="ghost" onClick={reset}>Restart demo</button></div>
       </header>
 
       <nav className="tabs"><button className={tab === "chat" ? "on" : ""} onClick={() => setTab("chat")}>Tutor</button><button className={tab === "map" ? "on" : ""} onClick={() => setTab("map")}>My map</button></nav>
