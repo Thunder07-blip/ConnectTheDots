@@ -81,7 +81,7 @@ export function CheckCard({ b, onAnswer, grader }: { b: CheckBlock; onAnswer?: A
     <div className={cn("relative overflow-hidden rounded-2xl border p-5 transition-colors",
       done ? (res!.correct ? "border-emerald-400/30 bg-emerald-400/[0.04]" : "border-rose-400/30 bg-rose-400/[0.04]") : "border-indigo-400/25 bg-indigo-400/[0.04]")}>
       <CardHead className="text-indigo-300">Knowledge check</CardHead>
-      <p className="mb-4 text-[15.5px] font-medium leading-relaxed text-foreground">{b.q}</p>
+      <p className="mb-4 text-[15.5px] font-medium leading-relaxed text-foreground"><RichText text={b.q} /></p>
       <div className="grid gap-2">
         {b.options.map((o, i) => {
           const isRight = done && i === res!.correct_index;
@@ -97,14 +97,14 @@ export function CheckCard({ b, onAnswer, grader }: { b: CheckBlock; onAnswer?: A
                 isRight ? "border-emerald-400 bg-emerald-400 text-black" : isWrong ? "border-rose-400 bg-rose-400 text-black" : "border-white/20 text-muted-foreground")}>
                 {isRight ? <Check className="size-3" /> : isWrong ? <X className="size-3" /> : busy && sel === i ? <Loader2 className="size-3 animate-spin" /> : String.fromCharCode(65 + i)}
               </span>
-              <span>{o}</span>
+              <span><RichText text={o} /></span>
             </button>
           );
         })}
       </div>
       {done && (
         <p className={cn("lv-in mt-4 text-sm leading-relaxed", res!.correct ? "text-emerald-200" : "text-rose-200")}>
-          {res!.feedback || (res!.correct ? "Correct." : "Not quite.")}
+          <RichText text={res!.feedback || (res!.correct ? "Correct." : "Not quite.")} />
         </p>
       )}
     </div>
@@ -129,8 +129,31 @@ function CodeCard({ title, code }: { title: string; code: string }) {
   );
 }
 
+/** One math-block line, typeset with KaTeX. Lines that are not valid LaTeX fall back to a serif rendering. */
+function MathLine({ tex }: { tex: string }) {
+  const html = useMemo(() => {
+    const src = tex.trim().replace(/^\$+|\$+$/g, "");
+    // KaTeX drops spaces, so plain-English lines (three words in a row outside \text{}) stay as prose.
+    if (/[A-Za-z]{2,}\s+[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(src.replace(/\\(?:text|mathrm|operatorname)\{[^}]*\}/g, ""))) return null;
+    try { return katex.renderToString(src, { throwOnError: true, displayMode: true, strict: "ignore" }); } catch { return null; }
+  }, [tex]);
+  if (html) return <span className="min-w-0 flex-1 overflow-x-auto text-[1.05rem] text-zinc-100 sm:text-[1.15rem] [&_.katex-display]:my-1 [&_.katex-display]:text-left" dangerouslySetInnerHTML={{ __html: html }} />;
+  return <span className="min-w-0 flex-1 whitespace-pre-wrap text-[18px] leading-8 text-zinc-100" style={{ fontFamily: "KaTeX_Main, 'Times New Roman', serif" }}>{tex}</span>;
+}
+
 /** Renders inline $...$ / \\(...\\) maths with KaTeX and **bold**, in case a model slips LaTeX into prose. */
-function RichText({ text }: { text: string }) {
+/** Wraps bare LaTeX tokens (\\cmd, x_i, x^2) in $...$ when the model forgot the delimiters. */
+function autoMath(text: string): string {
+  if (text.includes("$") || !/\\[a-zA-Z]+|[A-Za-z]_\{?[A-Za-z0-9]/.test(text)) return text;
+  return text.replace(/\S*(?:\\[a-zA-Z]+|[A-Za-z0-9)}]_[{A-Za-z0-9]|[A-Za-z0-9)}]\^[{A-Za-z0-9])\S*/g, tok => {
+    const m = /^(.*?)([.,;:!?)]*)$/.exec(tok)!;
+    if (!m[1].includes("\\") && !/^[A-Za-z0-9]{1,2}[_^]\{?[A-Za-z0-9]{1,3}\}?$/.test(m[1])) return tok;
+    return `$${m[1]}$${m[2]}`;
+  });
+}
+
+function RichText({ text: raw }: { text: string }) {
+  const text = autoMath(raw);
   const parts = text.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$|\\\([^)]*?\\\)|\*\*[^*]+\*\*)/g);
   return <>{parts.map((part, i) => {
     if (!part) return null;
@@ -168,17 +191,22 @@ export function Text({ b, onAnswer, grader }: { b: TextBlock; onAnswer?: AnswerF
         </div>
         <div className="mt-4 flex gap-3 rounded-xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 text-sm leading-relaxed text-amber-50/90">
           <OctagonMinus className="mt-0.5 size-4 shrink-0 text-amber-300" />
-          <p><b className="text-amber-200">Where the connection stops.</b> {b.limit}</p>
+          <p><b className="text-amber-200">Where the connection stops.</b> <RichText text={b.limit} /></p>
         </div>
       </div>);
     case "math": return (
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+      <figure className="rounded-2xl border border-white/10 bg-gradient-to-b from-indigo-400/[0.05] to-transparent p-5 sm:p-6">
         <CardHead>{b.title}</CardHead>
-        <div className="space-y-1.5 rounded-xl bg-black/30 px-4 py-3.5">
-          {b.lines.map((l, i) => <div key={i} className="lv-in font-mono text-[14px] leading-7 text-indigo-100" style={{ animationDelay: `${i * 80}ms` }}>{l}</div>)}
+        <div className="space-y-2.5 rounded-xl border border-white/[0.06] bg-black/20 px-5 py-4">
+          {b.lines.map((l, i) => (
+            <div key={i} className="lv-in flex items-baseline gap-4" style={{ animationDelay: `${i * 80}ms` }}>
+              <MathLine tex={l} />
+              {b.lines.length > 1 && <span className="shrink-0 font-mono text-[11px] text-muted-foreground/60">({i + 1})</span>}
+            </div>
+          ))}
         </div>
-        {b.note && <p className="mt-3 text-xs text-muted-foreground">{b.note}</p>}
-      </div>);
+        {b.note && <figcaption className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground"><span className="font-semibold text-zinc-300">Where </span><RichText text={b.note} /></figcaption>}
+      </figure>);
     case "code": return <CodeCard title={b.title} code={b.code} />;
     case "levels": return (
       <div className="flex flex-wrap items-center gap-1.5" aria-label="Explanation depth">
