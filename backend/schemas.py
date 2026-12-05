@@ -8,27 +8,27 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
 class P(BaseModel):
     t: Literal["p"]
-    text: str = Field(min_length=1, max_length=1500)
+    text: str = Field(min_length=1, max_length=2500)
 
 
 class Connect(BaseModel):
     t: Literal["connect"]
-    known: List[str]
-    target: str
+    known: List[str] = Field(min_length=1, max_length=6)
+    target: str = Field(min_length=1)
     limit: str = Field(min_length=5)  # mandatory: where the analogy stops
 
 
 class Math(BaseModel):
     t: Literal["math"]
     title: str
-    lines: List[str]
+    lines: List[str] = Field(min_length=1, max_length=12)
     note: Optional[str] = None
 
 
 class Code(BaseModel):
     t: Literal["code"]
     title: str
-    code: str
+    code: str = Field(min_length=1, max_length=4000)
 
 
 class Levels(BaseModel):
@@ -59,7 +59,7 @@ class Profile(BaseModel):
 
 TextBlock = Annotated[Union[P, Connect, Math, Code, Levels, Check, PathBlock, Profile], Field(discriminator="t")]
 _TEXT = TypeAdapter(TextBlock)
-VISUAL_TYPES = {"flow", "equation", "heatmap", "embedding_scatter", "chart", "vector_demo", "pipeline", "illustration"}
+from .visuals import VISUAL_TYPES, clean_visuals  # noqa: E402
 
 
 class LessonIssue(Exception):
@@ -68,14 +68,16 @@ class LessonIssue(Exception):
 
 def validate_blocks(blocks: List[Dict[str, Any]], engine, allowed_ids: List[str],
                     require_connect_and_check: bool = True) -> Tuple[List[Dict[str, Any]], List[str]]:
-    """Return (clean_blocks, issues). Invalid text blocks are dropped, visuals pass through to the client
-    validator (which owns visual rules), unknown ids in check.concept are dropped."""
+    """Return (clean_blocks, issues). Invalid text blocks are reported (the lesson is repaired once, then falls
+    back); invalid visuals degrade to fallback cards; check blocks may only reference allowed concept ids."""
     clean: List[Dict[str, Any]] = []
     issues: List[str] = []
+    if not isinstance(blocks, list):
+        return [], ["blocks must be a list"]
     for i, b in enumerate(blocks):
         t = b.get("t") if isinstance(b, dict) else None
         if t in VISUAL_TYPES:
-            clean.append(b)  # visual contract is enforced by app/lesson/validate.ts
+            clean.append(b)  # checked below by clean_visuals (mirror of app/lesson/validate.ts)
             continue
         try:
             m = _TEXT.validate_python(b)
@@ -113,4 +115,17 @@ class Grade(BaseModel):
     confidence: float = Field(ge=0, le=1)
     strengths: List[str] = []
     misconceptions: List[str] = []
+    feedback: str = ""
     next_action: str = "advance"
+
+
+class DiagQuestion(BaseModel):
+    concept_id: str
+    q: str = Field(min_length=5, max_length=400)
+    options: List[str] = Field(min_length=3, max_length=4)
+    correct: int
+    why: str = ""
+
+
+class Diagnostic(BaseModel):
+    questions: List[DiagQuestion] = []
