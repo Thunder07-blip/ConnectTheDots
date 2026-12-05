@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef } from "react";
 
-/** Shrinks a display equation's font just enough to fit its container (never below 60%), re-fitting on resize. */
+/** Shrinks a display equation's font just enough to fit its container (never below 55%), re-fitting on resize. */
 export function FitMath({ className, html }: { className: string; html: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -12,7 +12,7 @@ export function FitMath({ className, html }: { className: string; html: string }
       const base = parseFloat(getComputedStyle(el).fontSize);
       const inner = el.querySelector<HTMLElement>(".katex-display > .katex") ?? el;
       const ratio = el.clientWidth / inner.scrollWidth;
-      if (ratio < 1) el.style.fontSize = `${Math.max(base * 0.6, base * ratio * 0.98)}px`;
+      if (ratio < 1) el.style.fontSize = `${Math.max(base * 0.55, base * ratio * 0.95)}px`;
     };
     fit();
     const ro = new ResizeObserver(fit);
