@@ -157,6 +157,13 @@ class Orchestrator:
         profile = profile or {}
         with trace.step("graph", "engine.resolve(goal)"):
             goal_res = self.engine.resolve(goal or DEFAULT_GOAL)
+        if (not goal_res.concept_id or goal_res.status not in ("exact", "fuzzy")) and goal:
+            # Free-text topic outside the catalogue: anchor it on the closest concept in the graph.
+            hits = self.jobs.retriever.search(goal, k=3) if getattr(self.jobs, "retriever", None) else []
+            cid = next((c.concept_id for c, _ in hits if self.engine.resolve(c.concept_id).concept_id), None) \
+                or (goal_res.candidates[0][0] if goal_res.candidates else None)
+            if cid:
+                goal_res = self.engine.resolve(cid)
         if not goal_res.concept_id or goal_res.status not in ("exact", "fuzzy"):
             return {"status": "goal_unresolved",
                     "candidates": [{"id": c, "name": self._name(c)} for c, _ in goal_res.candidates[:5]]}
