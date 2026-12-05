@@ -123,3 +123,17 @@ Deploy in one click by importing this GitHub repository into **Vercel** (Next.js
 ```bash
 npx vercel
 ```
+
+---
+
+## Backend orchestrator (new)
+
+`backend/` is a FastAPI service implementing pipelines P1–P6 from `orchestration.md` on top of the graph engine (190 concepts). It runs **without an API key** using an offline fake LLM; set `GEMINI_API_KEY` to switch to Gemini (`GEMINI_FAST_MODEL` / `GEMINI_STRONG_MODEL` optional, `LLM_PROVIDER=fake|gemini|auto`).
+
+```bash
+pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload        # http://localhost:8000/health
+python -m pytest -q backend graph_engine/files/test_graph_engine.py   # GRAPH_JSON=graph/graph.json for the engine tests
+```
+
+Endpoints: `POST /api/start`, `/api/diagnostic/answer`, `/api/lesson`, `/api/check`, `/api/followup`, `/api/persona`; `GET /api/plan/{id}`, `/api/why/{id}/{concept}`, `/api/resolve`.
