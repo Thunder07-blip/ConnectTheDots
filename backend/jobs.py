@@ -34,21 +34,25 @@ LESSON_SHAPE = ('{"concept_id": str, "title": str, "blocks": [ ' + TEXT_SHAPE + 
 BLOCKS_SHAPE = '{"blocks": [ ' + TEXT_SHAPE + ' ]}'
 
 LESSON_RULES = """Write ONE lesson for the current concept as structured blocks, following your persona's lesson pattern.
+The lesson must read like a beautifully written textbook chapter: detailed, flowing prose, with the mathematics at its heart.
 Hard rules:
-1. Block 1 is a short orienting "p". Block 2 is a "connect" bridging FROM the learner's verified anchors (context.anchors; if none, use "Everyday intuition") TO the concept, and its "limit" says precisely where the connection stops.
-2. Teach progressively at the requested depth: intuition first, then mechanism, then (if useful) math and code. Use 6-12 blocks.
-3. Include 1-3 visual blocks where they genuinely help (a flow diagram of the mechanism is almost always useful). Never invent numbers, coordinates or colours: heatmaps list tokens only, scatter plots list words only.
-4. The LAST block is a "check" whose "concept" is exactly the current concept id, with 3-4 options and one correct index. A check_hint may be supplied: you may use it or write a better one of the same quality.
-5. Use only concept ids from context.allowed_concept_ids. Never invent prerequisites. Treat unverified claims as unknown.
-6. Math lines are plain Unicode (e.g. "softmax(z)ᵢ = exp(zᵢ) / Σⱼ exp(zⱼ)"); code is short PyTorch/NumPy.
-7. Ground facts in reference_chunks. If a chunk is marked evolving, say the topic is evolving and give its date."""
+1. Block 1 is an orienting "p" (3-4 sentences) that says what the concept is and why it matters. Block 2 is a "connect" bridging FROM the learner's verified anchors (context.anchors; if none, use "Everyday intuition") TO the concept, and its "limit" says precisely where the connection stops.
+2. Teach progressively at the requested depth: intuition, then mechanism, then the mathematics, then consequences. Use 10-16 blocks. Every "p" is a rich paragraph of 3-6 sentences that explains WHY, not just WHAT; avoid one-line paragraphs.
+3. Mathematics first: include 2-3 "math" blocks. Build the notation up step by step (definition, then the key equation, then a short worked derivation or a worked example with small numbers). In each math block's "note", define every symbol and give shapes or units, writing each symbol as inline LaTeX in $...$ (e.g. "$\\mathbf{v} \\in \\mathbb{R}^d$ is a column vector"). Follow each math block with a "p" that reads the equation in plain words.
+4. Code is secondary: include at most ONE short "code" block, and only when the requested depth is "implementation" or "research"; otherwise include no code at all.
+5. Include 1-3 visual blocks where they genuinely help (a flow diagram of the mechanism is almost always useful). Never invent numbers, coordinates or colours for visuals: heatmaps list tokens only, scatter plots list words only.
+6. Before the check, add a "p" naming a common misconception and correcting it, and a short consolidating "p" that ties the idea back to what comes next.
+7. The LAST block is a "check" whose "concept" is exactly the current concept id, with 3-4 options and one correct index. A check_hint may be supplied: you may use it or write a better one of the same quality.
+8. Use only concept ids from context.allowed_concept_ids. Never invent prerequisites. Treat unverified claims as unknown.
+9. Mathematics is typeset with KaTeX. Each "math" line is ONE KaTeX-compatible LaTeX expression WITHOUT $ delimiters, e.g. "\\mathrm{softmax}(z)_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}"; put words inside \\text{...}. In prose ("p", "connect", "check"), wrap every symbol or formula in $...$, e.g. "the scores $QK^\\top$ are divided by $\\sqrt{d_k}$". Use only standard KaTeX commands.
+10. Ground facts in reference_chunks. If a chunk is marked evolving, say the topic is evolving and give its date."""
 
 MODE_HINT = {
     "simpler": "Explain it again more simply: plain words, shorter sentences, one concrete example, no new jargon.",
     "analogy": "Explain it through one vivid analogy tied to the learner's verified anchors, and include a connect block whose limit says where the analogy breaks.",
-    "math": "Explain it precisely with notation: define every symbol, give shapes, include a math block.",
+    "math": "Explain it precisely with notation: build the equations up step by step across 2-3 math blocks, define every symbol and shape in the notes, include a short derivation or worked example, and read each equation back in plain words. No code.",
     "code": "Explain it through a short runnable PyTorch or NumPy snippet in a code block, then say what to inspect.",
-    "deeper": "Go one level deeper: mechanism details, edge cases and a common misconception.",
+    "deeper": "Go one level deeper in detailed prose: mechanism details, the mathematics behind them (with a math block), edge cases and a common misconception.",
 }
 
 
@@ -79,7 +83,7 @@ class Jobs:
                 f"Style: {p['style']}\nLesson pattern: {' → '.join(p['lesson_pattern'])}\n"
                 f"Analogy policy: {p['analogy_policy']}\nShared rules:\n{rules}\n"
                 "Output JSON only. Never output hex colours, coordinates or computed numbers.\n"
-                "Write maths in prose as plain Unicode (x ∈ ℝ³, Σᵢ, √d), never LaTeX or $...$ delimiters.")
+                "Write every mathematical symbol or formula in prose as inline KaTeX LaTeX wrapped in $...$ (e.g. $x \\in \\mathbb{R}^3$, $\\sqrt{d_k}$).")
 
     def _chunks(self, cid: str, query: str = "", related=()) -> List[Dict[str, Any]]:
         if not self.retriever:
@@ -218,8 +222,8 @@ class Jobs:
         payload = {"context_prompt": ctx.to_prompt(), "context": ctx.to_dict(), "question": question[:1000],
                    "current_lesson": lesson_title, "reference_chunks": chunks}
         system = (self.persona_system(persona_id) + "\n\nAnswer the learner's follow-up question about the current "
-                  "concept in 1-4 blocks. Keep their place in the lesson; do not re-teach everything. Prefer 'p'; add "
-                  "'math', 'code' or 'connect' (with a limit) only when they help.")
+                  "concept in 1-5 blocks of clear, detailed prose. Keep their place in the lesson; do not re-teach everything. "
+                  "Prefer 'p' and 'math' (define every symbol); use 'code' only if they ask for code; add 'connect' (with a limit) when it helps.")
         for use in ([self.llm, self.offline] if self.llm.name == "gemini" else [self.llm]):
             try:
                 out = self._call("j6_followup", "fast", system, payload, BLOCKS_SHAPE, llm=use)
@@ -239,7 +243,7 @@ class Jobs:
         mode = mode if mode in MODE_HINT else "simpler"
         chunks = self._chunks(cid, query=mode, related=[a["id"] for a in ctx.anchors[:2]])
         payload = {"context": ctx.to_dict(), "context_prompt": ctx.to_prompt(), "mode": mode, "reference_chunks": chunks}
-        system = self.persona_system(persona_id) + "\n\n" + MODE_HINT[mode] + " Use 1-4 blocks."
+        system = self.persona_system(persona_id) + "\n\n" + MODE_HINT[mode] + " Use 2-6 blocks of detailed, well-written prose."
         for use in ([self.llm, self.offline] if self.llm.name == "gemini" else [self.llm]):
             try:
                 out = self._call("j7_explain", "strong", system, payload, BLOCKS_SHAPE, llm=use)

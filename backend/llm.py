@@ -251,7 +251,7 @@ class FakeLLM:
         if math:
             tech.append({"t": "math", "title": math["text"][:80], "lines": math["lines"],
                          "note": f"Source: {math['source']} ({math['date']})"})
-        if code:
+        if code and str(p.get("depth", "")).lower() in ("implementation", "research"):
             tech.append({"t": "code", "title": code["text"][:80], "code": code["code"]})
         if persona == "karthik_reddy":  # implementation first
             tech.sort(key=lambda b: b["t"] != "code")
@@ -292,7 +292,7 @@ class FakeLLM:
             blocks.append({"t": "p", "text": best["text"]})
             if best.get("lines"):
                 blocks.append({"t": "math", "title": best["text"][:80], "lines": best["lines"]})
-            if best.get("code"):
+            if best.get("code") and re.search(r"\b(code|pytorch|numpy|implement)", str(p.get("question", "")), re.I):
                 blocks.append({"t": "code", "title": best["text"][:80], "code": best["code"]})
         blocks.append({"t": "p", "text": f"In short, {c['name']}: {c.get('definition', '')}"})
         return {"blocks": blocks}

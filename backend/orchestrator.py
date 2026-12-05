@@ -23,7 +23,7 @@ from .store import Store
 log = logging.getLogger("ctd.orchestrator")
 
 DEFAULT_GOAL = "transformer_architecture"
-LESSON_VERSION = 3  # bump to invalidate cached lessons when the lesson format changes
+LESSON_VERSION = 4  # bump to invalidate cached lessons when the lesson format changes
 DEPTHS = ["intuition", "concept", "architecture", "mathematics", "implementation", "research"]
 LEVELS_ORDER = ["beginner", "intermediate", "advanced"]
 GOALS = ["transformer_architecture", "self_attention", "backpropagation", "cnn", "llm", "rag", "diffusion_models",
