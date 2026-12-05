@@ -146,3 +146,7 @@ npm run dev                            # terminal 2 -> http://localhost:3000
 ```
 
 Next.js proxies `/api/*` to `BACKEND_URL` (default `http://localhost:8000`). If `/api/health` answers, the demo switches to **live mode** (real path from the graph, diagnostics, lessons, checks, follow-ups, map updates); otherwise it falls back to the scripted demo.
+
+### Using Gemini
+
+Create `.env` in the repo root (gitignored) with `GEMINI_API_KEY=...`, then restart the backend. Never commit keys. Extra endpoint: `POST /api/teachback` (free-text answer graded by the Gemini grader job).

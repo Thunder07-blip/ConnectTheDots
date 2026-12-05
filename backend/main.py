@@ -63,6 +63,12 @@ class FollowReq(BaseModel):
     question: str = Field(max_length=1000)
 
 
+class TeachBackReq(BaseModel):
+    learner_id: str
+    concept_id: str
+    answer: str = Field(max_length=2000)
+
+
 class PersonaReq(BaseModel):
     learner_id: str
     persona: str
@@ -116,6 +122,14 @@ def create_app(orch: Optional[Orchestrator] = None) -> FastAPI:
 
     @app.get("/api/why/{learner_id}/{concept_id}")
     def why(learner_id: str, concept_id: str): return run(o().why, learner_id, concept_id)
+
+    @app.post("/api/teachback")
+    def teachback(r: TeachBackReq):
+        from .llm import LLMError
+        try:
+            return run(o().teach_back, r.learner_id, r.concept_id, r.answer)
+        except LLMError:
+            raise HTTPException(503, "grader unavailable, try again")
 
     @app.post("/api/persona")
     def persona(r: PersonaReq): return run(o().switch_persona, r.learner_id, r.persona)

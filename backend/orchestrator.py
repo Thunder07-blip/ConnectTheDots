@@ -170,6 +170,22 @@ class Orchestrator:
                 "concept_level": level.name.lower(), "offer_persona_switch": s["misses"] >= 2,
                 "next_concept": nxt.concept_id if nxt else None, "plan": plan.to_frontend()}
 
+    def teach_back(self, learner_id: str, concept_id: str, answer: str) -> Dict[str, Any]:
+        """Free-text answer graded by J3 against a rubric derived from the graph definition."""
+        import re
+        s = self._session(learner_id)
+        cid, _ = self.engine._require(concept_id)
+        n = self.engine.node(cid)
+        stop = {"the", "a", "an", "of", "and", "to", "in", "is", "it", "by", "for", "on", "from", "that", "with", "as", "are"}
+        kw = [w for w in dict.fromkeys(re.findall(r"[a-z]{4,}", (n.name + " " + n.definition).lower())) if w not in stop][:8]
+        g = self.jobs.grade(f"Explain {n.name} in your own words.", answer, kw)
+        s["state"] = self._state(s).with_assessment(cid, g.level, g.confidence).to_dict()
+        if g.level in ("understood", "demonstrated") and cid not in s["completed"]:
+            s["completed"].append(cid)
+        self.store.add_evidence(learner_id, cid, "teach_back", g.model_dump())
+        self.store.save_learner(learner_id, s)
+        return {**g.model_dump(), "plan": self._plan(s).to_frontend()}
+
     # ------------------------------------------------------------------- P4
     def followup(self, learner_id: str, concept_id: str, question: str) -> Dict[str, Any]:
         s = self._session(learner_id)

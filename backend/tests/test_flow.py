@@ -107,3 +107,21 @@ def test_two_misses_offer_persona_switch(orch):
 
 def test_unknown_learner_404(client):
     assert client.post("/api/lesson", json={"learner_id": "nobody"}).status_code == 404
+
+
+def test_teach_back_free_text(client):
+    client.post("/api/start", json={"learner_id": "t1", "background": "I know softmax"})
+    good = "Attention where queries, keys and values come from the same sequence so each token gathers context from every other token"
+    r = client.post("/api/teachback", json={"learner_id": "t1", "concept_id": "self_attention", "answer": good}).json()
+    assert r["level"] in ("understood", "demonstrated")
+    r = client.post("/api/teachback", json={"learner_id": "t1", "concept_id": "self_attention", "answer": "no idea"}).json()
+    assert r["level"] == "not_introduced"
+
+
+def test_dotenv_loaded(tmp_path, monkeypatch):
+    from backend import config
+    (tmp_path / ".env").write_text("CTD_TEST_KEY=abc\n")
+    monkeypatch.delenv("CTD_TEST_KEY", raising=False)
+    config._load_dotenv(tmp_path / ".env")
+    import os
+    assert os.environ["CTD_TEST_KEY"] == "abc"
