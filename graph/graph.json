@@ -1,0 +1,4232 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "name": "ML and Deep Learning Knowledge Graph",
+    "version": "1.1",
+    "relation_types": [
+      "ALTERNATIVE_TO",
+      "EXTENDS",
+      "PART_OF",
+      "PREREQUISITE_OF",
+      "USED_IN"
+    ],
+    "relation_semantics": {
+      "PREREQUISITE_OF": "source must be understood before target",
+      "PART_OF": "source is a component or member of target",
+      "EXTENDS": "source builds on or is a specialization of target",
+      "ALTERNATIVE_TO": "symmetric: source and target solve the same problem differently (stored once per pair)",
+      "USED_IN": "source is a technique or tool used inside target"
+    },
+    "node_fields": [
+      "id",
+      "name",
+      "domain",
+      "definition",
+      "difficulty"
+    ],
+    "difficulty_scale": "1 (beginner) to 5 (advanced)"
+  },
+  "nodes": [
+    {
+      "name": "Vectors",
+      "domain": "Core Machine Learning",
+      "definition": "An ordered list of numbers representing a point or direction in space; the basic container for ML inputs.",
+      "difficulty": 1,
+      "id": "vectors"
+    },
+    {
+      "name": "Matrices and Matrix Multiplication",
+      "domain": "Core Machine Learning",
+      "definition": "Rectangular grids of numbers; multiplying them applies linear transformations and is how neural layers process whole batches at once.",
+      "difficulty": 1,
+      "id": "matrices"
+    },
+    {
+      "name": "Dot Product",
+      "domain": "Core Machine Learning",
+      "definition": "The sum of element-wise products of two vectors; it measures how aligned they are and is the core similarity operation in ML.",
+      "difficulty": 1,
+      "id": "dot_product"
+    },
+    {
+      "name": "Linear Algebra",
+      "domain": "Core Machine Learning",
+      "definition": "The mathematics of vectors, matrices and linear transformations that underlies almost every ML algorithm.",
+      "difficulty": 2,
+      "id": "linear_algebra"
+    },
+    {
+      "name": "Eigenvalues and Eigenvectors",
+      "domain": "Core Machine Learning",
+      "definition": "Directions a matrix only stretches without rotating, with eigenvalues giving the stretch factor; the basis of PCA.",
+      "difficulty": 3,
+      "id": "eigen"
+    },
+    {
+      "name": "Derivatives and Partial Derivatives",
+      "domain": "Core Machine Learning",
+      "definition": "The rate at which a function changes with respect to one variable while the others are held fixed.",
+      "difficulty": 1,
+      "id": "derivatives"
+    },
+    {
+      "name": "Gradient",
+      "domain": "Core Machine Learning",
+      "definition": "The vector of all partial derivatives of a function; it points in the direction of steepest increase.",
+      "difficulty": 2,
+      "id": "gradient"
+    },
+    {
+      "name": "Chain Rule",
+      "domain": "Core Machine Learning",
+      "definition": "Rule for differentiating composed functions by multiplying local derivatives; the mathematical core of backpropagation.",
+      "difficulty": 2,
+      "id": "chain_rule"
+    },
+    {
+      "name": "Probability Basics",
+      "domain": "Core Machine Learning",
+      "definition": "Framework for quantifying uncertainty using events, probabilities, conditional probability and independence.",
+      "difficulty": 1,
+      "id": "probability_basics"
+    },
+    {
+      "name": "Gaussian (Normal) Distribution",
+      "domain": "Core Machine Learning",
+      "definition": "Bell-shaped distribution fully described by its mean and variance; ubiquitous in noise models, initialization and generative models.",
+      "difficulty": 2,
+      "id": "gaussian_distribution"
+    },
+    {
+      "name": "Expectation and Variance",
+      "domain": "Core Machine Learning",
+      "definition": "The average value of a random variable and the average squared spread around it.",
+      "difficulty": 2,
+      "id": "expectation_variance"
+    },
+    {
+      "name": "Bayes' Theorem",
+      "domain": "Core Machine Learning",
+      "definition": "Rule for updating the probability of a hypothesis after observing evidence: posterior is proportional to likelihood times prior.",
+      "difficulty": 2,
+      "id": "bayes_theorem"
+    },
+    {
+      "name": "Maximum Likelihood Estimation",
+      "domain": "Core Machine Learning",
+      "definition": "Choosing model parameters that make the observed data most probable.",
+      "difficulty": 3,
+      "id": "mle"
+    },
+    {
+      "name": "Entropy",
+      "domain": "Core Machine Learning",
+      "definition": "The average uncertainty (information content) of a probability distribution.",
+      "difficulty": 3,
+      "id": "entropy"
+    },
+    {
+      "name": "KL Divergence",
+      "domain": "Core Machine Learning",
+      "definition": "An asymmetric measure of how much one probability distribution differs from a reference distribution.",
+      "difficulty": 3,
+      "id": "kl_divergence"
+    },
+    {
+      "name": "Cosine Similarity",
+      "domain": "Core Machine Learning",
+      "definition": "Similarity of two vectors measured by the cosine of the angle between them, ignoring their lengths.",
+      "difficulty": 2,
+      "id": "cosine_similarity"
+    },
+    {
+      "name": "Supervised Learning",
+      "domain": "Core Machine Learning",
+      "definition": "Learning a mapping from inputs to outputs using labeled examples.",
+      "difficulty": 1,
+      "id": "supervised_learning"
+    },
+    {
+      "name": "Unsupervised Learning",
+      "domain": "Core Machine Learning",
+      "definition": "Finding structure in data without labels, such as clusters or compact representations.",
+      "difficulty": 1,
+      "id": "unsupervised_learning"
+    },
+    {
+      "name": "Feature Scaling",
+      "domain": "Core Machine Learning",
+      "definition": "Rescaling input features (e.g. standardization or min-max) so they have comparable ranges and training behaves well.",
+      "difficulty": 1,
+      "id": "feature_scaling"
+    },
+    {
+      "name": "One-Hot Encoding",
+      "domain": "Core Machine Learning",
+      "definition": "Representing a categorical value as a vector with a single 1 and all other entries 0.",
+      "difficulty": 1,
+      "id": "one_hot_encoding"
+    },
+    {
+      "name": "Train/Validation/Test Split",
+      "domain": "Core Machine Learning",
+      "definition": "Dividing data into sets for fitting, tuning and final unbiased evaluation of a model.",
+      "difficulty": 1,
+      "id": "data_splitting"
+    },
+    {
+      "name": "Linear Regression",
+      "domain": "Core Machine Learning",
+      "definition": "Predicting a continuous value as a weighted sum of input features plus a bias.",
+      "difficulty": 1,
+      "id": "linear_regression"
+    },
+    {
+      "name": "Mean Squared Error",
+      "domain": "Core Machine Learning",
+      "definition": "A loss equal to the average squared difference between predictions and true values.",
+      "difficulty": 1,
+      "id": "mse"
+    },
+    {
+      "name": "Gradient Descent",
+      "domain": "Core Machine Learning",
+      "definition": "Iteratively updating parameters in the direction opposite to the loss gradient to minimize the loss.",
+      "difficulty": 2,
+      "id": "gradient_descent"
+    },
+    {
+      "name": "Logistic Regression",
+      "domain": "Core Machine Learning",
+      "definition": "A linear classifier that passes a weighted sum through a sigmoid to output a class probability.",
+      "difficulty": 2,
+      "id": "logistic_regression"
+    },
+    {
+      "name": "Overfitting and Underfitting",
+      "domain": "Core Machine Learning",
+      "definition": "Overfitting means memorizing training noise and generalizing poorly; underfitting means the model is too simple to capture the pattern.",
+      "difficulty": 2,
+      "id": "overfitting"
+    },
+    {
+      "name": "Bias-Variance Tradeoff",
+      "domain": "Core Machine Learning",
+      "definition": "Decomposition of error into systematic error (bias) and sensitivity to training data (variance), which pull in opposite directions.",
+      "difficulty": 3,
+      "id": "bias_variance"
+    },
+    {
+      "name": "Regularization",
+      "domain": "Core Machine Learning",
+      "definition": "Techniques that constrain a model's complexity to reduce overfitting.",
+      "difficulty": 2,
+      "id": "regularization"
+    },
+    {
+      "name": "L2 Regularization (Ridge)",
+      "domain": "Core Machine Learning",
+      "definition": "Adding the sum of squared weights to the loss so that weights are kept small.",
+      "difficulty": 2,
+      "id": "l2_regularization"
+    },
+    {
+      "name": "Cross-Validation",
+      "domain": "Core Machine Learning",
+      "definition": "Estimating generalization by repeatedly training and validating on different folds of the data.",
+      "difficulty": 2,
+      "id": "cross_validation"
+    },
+    {
+      "name": "Confusion Matrix",
+      "domain": "Core Machine Learning",
+      "definition": "A table of true vs predicted classes showing true/false positives and negatives.",
+      "difficulty": 1,
+      "id": "confusion_matrix"
+    },
+    {
+      "name": "Precision, Recall and F1",
+      "domain": "Core Machine Learning",
+      "definition": "Classification metrics: precision is correctness of positive predictions, recall is coverage of actual positives, F1 is their harmonic mean.",
+      "difficulty": 2,
+      "id": "precision_recall_f1"
+    },
+    {
+      "name": "k-Nearest Neighbors",
+      "domain": "Core Machine Learning",
+      "definition": "Predicting from the labels of the k closest training examples under a distance measure.",
+      "difficulty": 1,
+      "id": "knn"
+    },
+    {
+      "name": "Decision Trees",
+      "domain": "Core Machine Learning",
+      "definition": "Models that split data with a sequence of feature-based questions, choosing splits that most reduce impurity.",
+      "difficulty": 2,
+      "id": "decision_trees"
+    },
+    {
+      "name": "Ensemble Learning",
+      "domain": "Core Machine Learning",
+      "definition": "Combining several models so that their joint prediction is more accurate and stable than any single one.",
+      "difficulty": 2,
+      "id": "ensemble_learning"
+    },
+    {
+      "name": "Random Forest",
+      "domain": "Core Machine Learning",
+      "definition": "An ensemble of decision trees trained on random subsets of data and features whose predictions are averaged or voted.",
+      "difficulty": 3,
+      "id": "random_forest"
+    },
+    {
+      "name": "Boosting and Gradient Boosting",
+      "domain": "Core Machine Learning",
+      "definition": "Building models sequentially, each one correcting the errors of the previous ensemble, often by fitting the loss gradient.",
+      "difficulty": 3,
+      "id": "boosting"
+    },
+    {
+      "name": "Support Vector Machine",
+      "domain": "Core Machine Learning",
+      "definition": "A classifier that finds the decision boundary with the maximum margin between classes.",
+      "difficulty": 3,
+      "id": "svm"
+    },
+    {
+      "name": "K-Means Clustering",
+      "domain": "Core Machine Learning",
+      "definition": "Partitioning data into k clusters by alternating between assigning points to the nearest centroid and recomputing centroids.",
+      "difficulty": 2,
+      "id": "kmeans"
+    },
+    {
+      "name": "Dimensionality Reduction",
+      "domain": "Core Machine Learning",
+      "definition": "Mapping high-dimensional data to fewer dimensions while preserving as much useful structure as possible.",
+      "difficulty": 2,
+      "id": "dimensionality_reduction"
+    },
+    {
+      "name": "Principal Component Analysis",
+      "domain": "Core Machine Learning",
+      "definition": "Projecting data onto orthogonal directions of maximum variance, found from the eigenvectors of the covariance matrix.",
+      "difficulty": 3,
+      "id": "pca"
+    },
+    {
+      "name": "Tensors",
+      "domain": "Deep Learning Foundations",
+      "definition": "Multi-dimensional arrays that generalize vectors and matrices; the basic data structure of deep learning frameworks.",
+      "difficulty": 1,
+      "id": "tensors"
+    },
+    {
+      "name": "Artificial Neuron",
+      "domain": "Deep Learning Foundations",
+      "definition": "A unit that computes a weighted sum of its inputs plus a bias and passes it through an activation function.",
+      "difficulty": 1,
+      "id": "neuron"
+    },
+    {
+      "name": "Perceptron",
+      "domain": "Deep Learning Foundations",
+      "definition": "The earliest neuron model: a linear classifier with a step activation trained by the perceptron update rule.",
+      "difficulty": 1,
+      "id": "perceptron"
+    },
+    {
+      "name": "Multilayer Perceptron",
+      "domain": "Deep Learning Foundations",
+      "definition": "A feed-forward network of fully connected layers of neurons with nonlinear activations.",
+      "difficulty": 2,
+      "id": "mlp"
+    },
+    {
+      "name": "Activation Functions",
+      "domain": "Deep Learning Foundations",
+      "definition": "Nonlinear functions applied to neuron outputs that let networks represent non-linear relationships.",
+      "difficulty": 2,
+      "id": "activation_functions"
+    },
+    {
+      "name": "Sigmoid",
+      "domain": "Deep Learning Foundations",
+      "definition": "An S-shaped activation that squashes any real number into the range (0, 1).",
+      "difficulty": 1,
+      "id": "sigmoid"
+    },
+    {
+      "name": "ReLU",
+      "domain": "Deep Learning Foundations",
+      "definition": "The activation max(0, x); cheap, non-saturating for positive inputs and the default in many networks.",
+      "difficulty": 1,
+      "id": "relu"
+    },
+    {
+      "name": "GELU",
+      "domain": "Deep Learning Foundations",
+      "definition": "A smooth activation that weights inputs by the Gaussian CDF; common in Transformer models.",
+      "difficulty": 3,
+      "id": "gelu"
+    },
+    {
+      "name": "Softmax",
+      "domain": "Deep Learning Foundations",
+      "definition": "Converts a vector of scores into a probability distribution by exponentiating and normalizing.",
+      "difficulty": 2,
+      "id": "softmax"
+    },
+    {
+      "name": "Forward Propagation",
+      "domain": "Deep Learning Foundations",
+      "definition": "Computing a network's output by passing inputs through each layer in order.",
+      "difficulty": 2,
+      "id": "forward_propagation"
+    },
+    {
+      "name": "Loss Functions",
+      "domain": "Deep Learning Foundations",
+      "definition": "Functions that quantify how wrong a model's predictions are, giving a training objective to minimize.",
+      "difficulty": 2,
+      "id": "loss_functions"
+    },
+    {
+      "name": "Cross-Entropy Loss",
+      "domain": "Deep Learning Foundations",
+      "definition": "The loss for classification that penalizes low probability assigned to the true class; equals negative log-likelihood.",
+      "difficulty": 3,
+      "id": "cross_entropy_loss"
+    },
+    {
+      "name": "Backpropagation",
+      "domain": "Deep Learning Foundations",
+      "definition": "Efficiently computing the gradient of the loss for every weight by applying the chain rule backward through the network.",
+      "difficulty": 3,
+      "id": "backpropagation"
+    },
+    {
+      "name": "Automatic Differentiation",
+      "domain": "Deep Learning Foundations",
+      "definition": "Software technique that records operations in a computational graph and derives exact gradients automatically.",
+      "difficulty": 3,
+      "id": "automatic_differentiation"
+    },
+    {
+      "name": "Vanishing Gradient",
+      "domain": "Deep Learning Foundations",
+      "definition": "Gradients shrinking toward zero as they propagate through many layers, stalling learning in early layers.",
+      "difficulty": 3,
+      "id": "vanishing_gradient"
+    },
+    {
+      "name": "Exploding Gradient",
+      "domain": "Deep Learning Foundations",
+      "definition": "Gradients growing exponentially through layers or time steps, causing unstable weight updates.",
+      "difficulty": 3,
+      "id": "exploding_gradient"
+    },
+    {
+      "name": "Gradient Clipping",
+      "domain": "Deep Learning Foundations",
+      "definition": "Limiting the gradient norm or value before an update to keep training stable.",
+      "difficulty": 2,
+      "id": "gradient_clipping"
+    },
+    {
+      "name": "Weight Initialization",
+      "domain": "Deep Learning Foundations",
+      "definition": "Choosing starting weights (e.g. Xavier or He schemes) so activations and gradients keep a healthy scale.",
+      "difficulty": 3,
+      "id": "weight_initialization"
+    },
+    {
+      "name": "Stochastic and Mini-Batch Gradient Descent",
+      "domain": "Deep Learning Foundations",
+      "definition": "Gradient descent that estimates the gradient from a single example or small batch rather than the full dataset.",
+      "difficulty": 2,
+      "id": "sgd"
+    },
+    {
+      "name": "Momentum",
+      "domain": "Deep Learning Foundations",
+      "definition": "An optimizer technique that accumulates an exponentially decaying average of past gradients to smooth and speed updates.",
+      "difficulty": 3,
+      "id": "momentum"
+    },
+    {
+      "name": "RMSprop",
+      "domain": "Deep Learning Foundations",
+      "definition": "An optimizer that divides each update by a running average of recent squared gradients to adapt per-parameter step sizes.",
+      "difficulty": 3,
+      "id": "rmsprop"
+    },
+    {
+      "name": "Adam Optimizer",
+      "domain": "Deep Learning Foundations",
+      "definition": "An optimizer combining momentum with RMSprop-style adaptive learning rates plus bias correction.",
+      "difficulty": 3,
+      "id": "adam"
+    },
+    {
+      "name": "AdamW",
+      "domain": "Deep Learning Foundations",
+      "definition": "Adam with weight decay applied directly to the weights, decoupled from the gradient update.",
+      "difficulty": 3,
+      "id": "adamw"
+    },
+    {
+      "name": "Learning Rate",
+      "domain": "Deep Learning Foundations",
+      "definition": "The step size that scales each parameter update during training.",
+      "difficulty": 2,
+      "id": "learning_rate"
+    },
+    {
+      "name": "Learning Rate Schedules and Warmup",
+      "domain": "Deep Learning Foundations",
+      "definition": "Changing the learning rate over training, for example linear warmup followed by decay.",
+      "difficulty": 3,
+      "id": "lr_schedules"
+    },
+    {
+      "name": "Batches, Epochs and Iterations",
+      "domain": "Deep Learning Foundations",
+      "definition": "A batch is a group of examples per update, an iteration is one update and an epoch is one full pass over the data.",
+      "difficulty": 1,
+      "id": "batch_size_epochs"
+    },
+    {
+      "name": "Batch Normalization",
+      "domain": "Deep Learning Foundations",
+      "definition": "Normalizing a layer's activations using batch statistics, then rescaling them with learned parameters, to stabilize training.",
+      "difficulty": 3,
+      "id": "batch_normalization"
+    },
+    {
+      "name": "Layer Normalization",
+      "domain": "Deep Learning Foundations",
+      "definition": "Normalizing the activations of each example across its features, independent of batch size.",
+      "difficulty": 3,
+      "id": "layer_normalization"
+    },
+    {
+      "name": "Dropout",
+      "domain": "Deep Learning Foundations",
+      "definition": "Randomly zeroing a fraction of activations during training to reduce co-adaptation and overfitting.",
+      "difficulty": 2,
+      "id": "dropout"
+    },
+    {
+      "name": "Early Stopping",
+      "domain": "Deep Learning Foundations",
+      "definition": "Halting training when validation performance stops improving.",
+      "difficulty": 2,
+      "id": "early_stopping"
+    },
+    {
+      "name": "Weight Decay",
+      "domain": "Deep Learning Foundations",
+      "definition": "Shrinking weights by a small factor each update to discourage large weights.",
+      "difficulty": 3,
+      "id": "weight_decay"
+    },
+    {
+      "name": "Data Augmentation",
+      "domain": "Deep Learning Foundations",
+      "definition": "Creating modified copies of training data (flips, crops, noise) to improve generalization.",
+      "difficulty": 2,
+      "id": "data_augmentation"
+    },
+    {
+      "name": "Transfer Learning",
+      "domain": "Deep Learning Foundations",
+      "definition": "Reusing a model trained on one task as the starting point for another task.",
+      "difficulty": 3,
+      "id": "transfer_learning"
+    },
+    {
+      "name": "Embeddings",
+      "domain": "Deep Learning Foundations",
+      "definition": "Learned dense vectors that represent discrete items such as words so that similar items lie close together.",
+      "difficulty": 3,
+      "id": "embeddings"
+    },
+    {
+      "name": "Convolution Operation",
+      "domain": "Deep Learning Architectures",
+      "definition": "Sliding a small learned filter across an input and computing dot products to detect local patterns.",
+      "difficulty": 2,
+      "id": "convolution"
+    },
+    {
+      "name": "Padding and Stride",
+      "domain": "Deep Learning Architectures",
+      "definition": "Padding adds border values to an input and stride sets the filter's step size; both control the output size of convolutions.",
+      "difficulty": 2,
+      "id": "padding_stride"
+    },
+    {
+      "name": "Pooling",
+      "domain": "Deep Learning Architectures",
+      "definition": "Downsampling feature maps by summarizing local regions, for example with max or average.",
+      "difficulty": 2,
+      "id": "pooling"
+    },
+    {
+      "name": "Convolutional Neural Network",
+      "domain": "Deep Learning Architectures",
+      "definition": "A network built from convolution and pooling layers that exploits spatial structure in images.",
+      "difficulty": 3,
+      "id": "cnn"
+    },
+    {
+      "name": "Residual (Skip) Connections",
+      "domain": "Deep Learning Architectures",
+      "definition": "Adding a layer's input to its output so layers learn a residual and gradients flow through deep networks.",
+      "difficulty": 3,
+      "id": "residual_connections"
+    },
+    {
+      "name": "ResNet",
+      "domain": "Deep Learning Architectures",
+      "definition": "A deep CNN architecture built from residual blocks that made networks of 100+ layers trainable.",
+      "difficulty": 3,
+      "id": "resnet"
+    },
+    {
+      "name": "Object Detection",
+      "domain": "Deep Learning Architectures",
+      "definition": "Locating and classifying multiple objects in an image, usually by predicting bounding boxes and labels.",
+      "difficulty": 4,
+      "id": "object_detection"
+    },
+    {
+      "name": "Vision Transformer",
+      "domain": "Deep Learning Architectures",
+      "definition": "A Transformer that splits an image into patches and processes them as a sequence of tokens.",
+      "difficulty": 4,
+      "id": "vision_transformer"
+    },
+    {
+      "name": "Recurrent Neural Network",
+      "domain": "Deep Learning Architectures",
+      "definition": "A network that processes sequences step by step while carrying a hidden state forward.",
+      "difficulty": 3,
+      "id": "rnn"
+    },
+    {
+      "name": "Backpropagation Through Time",
+      "domain": "Deep Learning Architectures",
+      "definition": "Training recurrent networks by unrolling them across time steps and applying backpropagation.",
+      "difficulty": 3,
+      "id": "bptt"
+    },
+    {
+      "name": "LSTM",
+      "domain": "Deep Learning Architectures",
+      "definition": "A recurrent unit with a memory cell and input, forget and output gates that preserve information over long spans.",
+      "difficulty": 3,
+      "id": "lstm"
+    },
+    {
+      "name": "GRU",
+      "domain": "Deep Learning Architectures",
+      "definition": "A simpler gated recurrent unit that uses update and reset gates and no separate memory cell.",
+      "difficulty": 3,
+      "id": "gru"
+    },
+    {
+      "name": "Encoder-Decoder Architecture",
+      "domain": "Deep Learning Architectures",
+      "definition": "A design where an encoder compresses the input into a representation and a decoder generates the output from it.",
+      "difficulty": 3,
+      "id": "encoder_decoder"
+    },
+    {
+      "name": "Attention Mechanism",
+      "domain": "Deep Learning Architectures",
+      "definition": "A way for a model to weight different parts of its input by relevance when producing each output.",
+      "difficulty": 3,
+      "id": "attention_mechanism"
+    },
+    {
+      "name": "Word2Vec",
+      "domain": "Deep Learning Architectures",
+      "definition": "A shallow model that learns word embeddings by predicting words from their context, or the reverse.",
+      "difficulty": 3,
+      "id": "word2vec"
+    },
+    {
+      "name": "Autoencoder",
+      "domain": "Deep Learning Architectures",
+      "definition": "A network trained to reconstruct its input through a low-dimensional bottleneck, learning a compact representation.",
+      "difficulty": 3,
+      "id": "autoencoder"
+    },
+    {
+      "name": "Variational Autoencoder",
+      "domain": "Deep Learning Architectures",
+      "definition": "An autoencoder that learns a probability distribution over latent codes, regularized with KL divergence, enabling generation.",
+      "difficulty": 4,
+      "id": "vae"
+    },
+    {
+      "name": "Generative Adversarial Network",
+      "domain": "Deep Learning Architectures",
+      "definition": "Two networks trained against each other: a generator makes fake samples and a discriminator tries to tell them from real data.",
+      "difficulty": 4,
+      "id": "gan"
+    },
+    {
+      "name": "Diffusion Models",
+      "domain": "Deep Learning Architectures",
+      "definition": "Generative models that learn to reverse a gradual noising process to turn random noise into data.",
+      "difficulty": 5,
+      "id": "diffusion_models"
+    },
+    {
+      "name": "Latent Diffusion",
+      "domain": "Deep Learning Architectures",
+      "definition": "Running the diffusion process in the compressed latent space of an autoencoder for efficiency.",
+      "difficulty": 5,
+      "id": "latent_diffusion"
+    },
+    {
+      "name": "Positional Encoding",
+      "domain": "Deep Learning Architectures",
+      "definition": "Information added to token embeddings so a Transformer knows the order of tokens.",
+      "difficulty": 3,
+      "id": "positional_encoding"
+    },
+    {
+      "name": "Query, Key and Value",
+      "domain": "Deep Learning Architectures",
+      "definition": "Three learned projections of each token: queries ask, keys advertise, and values carry the content that gets combined.",
+      "difficulty": 3,
+      "id": "query_key_value"
+    },
+    {
+      "name": "Scaled Dot-Product Attention",
+      "domain": "Deep Learning Architectures",
+      "definition": "Computes softmax(QK^T / sqrt(d_k)) V: similarity scores between queries and keys weight a sum of values.",
+      "difficulty": 3,
+      "id": "scaled_dot_product_attention"
+    },
+    {
+      "name": "Self-Attention",
+      "domain": "Deep Learning Architectures",
+      "definition": "Attention where queries, keys and values all come from the same sequence, letting each token gather context from every other token.",
+      "difficulty": 3,
+      "id": "self_attention"
+    },
+    {
+      "name": "Multi-Head Attention",
+      "domain": "Deep Learning Architectures",
+      "definition": "Running several attention operations in parallel on different learned projections and concatenating the results.",
+      "difficulty": 4,
+      "id": "multi_head_attention"
+    },
+    {
+      "name": "Causal Masking",
+      "domain": "Deep Learning Architectures",
+      "definition": "Blocking attention to future positions so each token depends only on earlier tokens.",
+      "difficulty": 3,
+      "id": "causal_masking"
+    },
+    {
+      "name": "Cross-Attention",
+      "domain": "Deep Learning Architectures",
+      "definition": "Attention in which queries come from one sequence and keys and values come from another, such as encoder outputs.",
+      "difficulty": 4,
+      "id": "cross_attention"
+    },
+    {
+      "name": "Position-wise Feed-Forward Network",
+      "domain": "Deep Learning Architectures",
+      "definition": "A small MLP applied independently to each token position inside a Transformer block.",
+      "difficulty": 3,
+      "id": "ffn"
+    },
+    {
+      "name": "Transformer Block",
+      "domain": "Deep Learning Architectures",
+      "definition": "One layer of a Transformer: attention and feed-forward sublayers, each wrapped with residual connections and normalization.",
+      "difficulty": 4,
+      "id": "transformer_block"
+    },
+    {
+      "name": "Transformer Architecture",
+      "domain": "Deep Learning Architectures",
+      "definition": "A sequence model built from stacked attention-based blocks with positional information, replacing recurrence.",
+      "difficulty": 4,
+      "id": "transformer_architecture"
+    },
+    {
+      "name": "Tokenization",
+      "domain": "Modern AI and LLMs",
+      "definition": "Splitting text into discrete units (tokens) that a model maps to integer IDs.",
+      "difficulty": 1,
+      "id": "tokenization"
+    },
+    {
+      "name": "Byte-Pair Encoding",
+      "domain": "Modern AI and LLMs",
+      "definition": "A subword tokenization method that repeatedly merges the most frequent adjacent symbol pairs into new tokens.",
+      "difficulty": 2,
+      "id": "bpe"
+    },
+    {
+      "name": "Language Modeling",
+      "domain": "Modern AI and LLMs",
+      "definition": "Assigning probabilities to sequences of tokens by modeling how likely each token is given the others.",
+      "difficulty": 2,
+      "id": "language_modeling"
+    },
+    {
+      "name": "Next-Token Prediction",
+      "domain": "Modern AI and LLMs",
+      "definition": "Training a model to predict the next token given the preceding ones, the objective behind GPT-style models.",
+      "difficulty": 2,
+      "id": "next_token_prediction"
+    },
+    {
+      "name": "Context Window",
+      "domain": "Modern AI and LLMs",
+      "definition": "The maximum number of tokens a model can consider at once.",
+      "difficulty": 2,
+      "id": "context_window"
+    },
+    {
+      "name": "Large Language Models",
+      "domain": "Modern AI and LLMs",
+      "definition": "Very large Transformer language models pretrained on huge text corpora that can follow and generate natural language.",
+      "difficulty": 3,
+      "id": "llm"
+    },
+    {
+      "name": "BERT",
+      "domain": "Modern AI and LLMs",
+      "definition": "An encoder-only Transformer pretrained with masked-token prediction to produce bidirectional text representations.",
+      "difficulty": 4,
+      "id": "bert"
+    },
+    {
+      "name": "GPT",
+      "domain": "Modern AI and LLMs",
+      "definition": "A decoder-only Transformer trained to predict the next token autoregressively.",
+      "difficulty": 4,
+      "id": "gpt"
+    },
+    {
+      "name": "Pretraining",
+      "domain": "Modern AI and LLMs",
+      "definition": "Training a model on large unlabeled data with a self-supervised objective before adapting it to specific tasks.",
+      "difficulty": 3,
+      "id": "pretraining"
+    },
+    {
+      "name": "Fine-Tuning",
+      "domain": "Modern AI and LLMs",
+      "definition": "Continuing training of a pretrained model on a smaller task-specific dataset.",
+      "difficulty": 3,
+      "id": "fine_tuning"
+    },
+    {
+      "name": "Instruction Tuning",
+      "domain": "Modern AI and LLMs",
+      "definition": "Fine-tuning on instruction-response pairs so a model follows user directions.",
+      "difficulty": 3,
+      "id": "instruction_tuning"
+    },
+    {
+      "name": "RLHF",
+      "domain": "Modern AI and LLMs",
+      "definition": "Aligning a model with human preferences by training a reward model on preference data and optimizing the model against it with reinforcement learning.",
+      "difficulty": 4,
+      "id": "rlhf"
+    },
+    {
+      "name": "Direct Preference Optimization",
+      "domain": "Modern AI and LLMs",
+      "definition": "Aligning a model directly on preference pairs with a classification-style loss, without a separate reward model or RL loop.",
+      "difficulty": 4,
+      "id": "dpo"
+    },
+    {
+      "name": "Parameter-Efficient Fine-Tuning",
+      "domain": "Modern AI and LLMs",
+      "definition": "Adapting a large model by training only a small number of added or selected parameters.",
+      "difficulty": 4,
+      "id": "peft"
+    },
+    {
+      "name": "LoRA",
+      "domain": "Modern AI and LLMs",
+      "definition": "A PEFT method that learns low-rank update matrices added to frozen pretrained weights.",
+      "difficulty": 4,
+      "id": "lora"
+    },
+    {
+      "name": "Prompt Engineering",
+      "domain": "Modern AI and LLMs",
+      "definition": "Designing the input text given to an LLM to steer it toward the desired output.",
+      "difficulty": 2,
+      "id": "prompt_engineering"
+    },
+    {
+      "name": "In-Context Learning",
+      "domain": "Modern AI and LLMs",
+      "definition": "A model picking up a task from examples placed in the prompt, without any weight updates.",
+      "difficulty": 3,
+      "id": "in_context_learning"
+    },
+    {
+      "name": "Chain-of-Thought Prompting",
+      "domain": "Modern AI and LLMs",
+      "definition": "Prompting a model to write intermediate reasoning steps before its final answer.",
+      "difficulty": 3,
+      "id": "chain_of_thought"
+    },
+    {
+      "name": "Decoding Strategies",
+      "domain": "Modern AI and LLMs",
+      "definition": "Methods for choosing output tokens from a model's probabilities, such as greedy search and beam search.",
+      "difficulty": 2,
+      "id": "decoding_strategies"
+    },
+    {
+      "name": "Temperature",
+      "domain": "Modern AI and LLMs",
+      "definition": "A scaling factor on logits before softmax; higher values make sampling more random, lower values more deterministic.",
+      "difficulty": 2,
+      "id": "temperature"
+    },
+    {
+      "name": "Top-k and Top-p Sampling",
+      "domain": "Modern AI and LLMs",
+      "definition": "Sampling only from the k most likely tokens, or from the smallest set whose cumulative probability exceeds p.",
+      "difficulty": 2,
+      "id": "top_k_top_p"
+    },
+    {
+      "name": "Retrieval-Augmented Generation",
+      "domain": "Modern AI and LLMs",
+      "definition": "Retrieving relevant documents and adding them to the prompt so the LLM answers using external knowledge.",
+      "difficulty": 3,
+      "id": "rag"
+    },
+    {
+      "name": "Vector Database",
+      "domain": "Modern AI and LLMs",
+      "definition": "A store that indexes embeddings for fast nearest-neighbor similarity search.",
+      "difficulty": 3,
+      "id": "vector_database"
+    },
+    {
+      "name": "Scaling Laws",
+      "domain": "Modern AI and LLMs",
+      "definition": "Empirical power-law relationships between model size, data, compute and loss.",
+      "difficulty": 4,
+      "id": "scaling_laws"
+    },
+    {
+      "name": "Quantization",
+      "domain": "Modern AI and LLMs",
+      "definition": "Storing weights or activations in lower-precision numbers (e.g. 8-bit or 4-bit) to cut memory and speed up inference.",
+      "difficulty": 4,
+      "id": "quantization"
+    },
+    {
+      "name": "Knowledge Distillation",
+      "domain": "Modern AI and LLMs",
+      "definition": "Training a smaller student model to imitate the output distribution of a larger teacher.",
+      "difficulty": 4,
+      "id": "knowledge_distillation"
+    },
+    {
+      "name": "KV Cache",
+      "domain": "Modern AI and LLMs",
+      "definition": "Storing past tokens' keys and values during generation so they are not recomputed at every step.",
+      "difficulty": 4,
+      "id": "kv_cache"
+    },
+    {
+      "name": "FlashAttention",
+      "domain": "Modern AI and LLMs",
+      "definition": "An exact attention algorithm that tiles computation to reduce GPU memory reads and writes.",
+      "difficulty": 5,
+      "id": "flash_attention"
+    },
+    {
+      "name": "Mixture of Experts",
+      "domain": "Modern AI and LLMs",
+      "definition": "Replacing a dense feed-forward layer with many expert networks, of which a router activates only a few per token.",
+      "difficulty": 5,
+      "id": "mixture_of_experts"
+    },
+    {
+      "name": "Rotary Position Embedding",
+      "domain": "Modern AI and LLMs",
+      "definition": "Encoding position by rotating query and key vectors by position-dependent angles so attention reflects relative distance.",
+      "difficulty": 4,
+      "id": "rope"
+    },
+    {
+      "name": "LLM Evaluation",
+      "domain": "Modern AI and LLMs",
+      "definition": "Measuring model quality with metrics such as perplexity and benchmark or human evaluations.",
+      "difficulty": 3,
+      "id": "llm_evaluation"
+    },
+    {
+      "name": "Hallucination",
+      "domain": "Modern AI and LLMs",
+      "definition": "A model generating fluent but false or unsupported content.",
+      "difficulty": 2,
+      "id": "hallucination"
+    },
+    {
+      "name": "Multimodal Models",
+      "domain": "Modern AI and LLMs",
+      "definition": "Models that process and relate multiple data types such as text and images.",
+      "difficulty": 4,
+      "id": "multimodal_models"
+    },
+    {
+      "name": "LLM Agents",
+      "domain": "Modern AI and LLMs",
+      "definition": "Systems where an LLM plans, calls tools and observes results over multiple steps to complete a task.",
+      "difficulty": 4,
+      "id": "llm_agents"
+    },
+    {
+      "name": "Self-Supervised Learning",
+      "domain": "Research and Advanced Topics",
+      "definition": "Learning from unlabeled data by creating the training signal from the data itself, such as masking and predicting parts.",
+      "difficulty": 3,
+      "id": "self_supervised_learning"
+    },
+    {
+      "name": "Contrastive Learning",
+      "domain": "Research and Advanced Topics",
+      "definition": "Learning representations by pulling similar pairs together and pushing dissimilar pairs apart.",
+      "difficulty": 4,
+      "id": "contrastive_learning"
+    },
+    {
+      "name": "Reinforcement Learning",
+      "domain": "Research and Advanced Topics",
+      "definition": "Learning to act by maximizing cumulative reward through trial-and-error interaction with an environment.",
+      "difficulty": 3,
+      "id": "reinforcement_learning"
+    },
+    {
+      "name": "Q-Learning",
+      "domain": "Research and Advanced Topics",
+      "definition": "A value-based RL method that learns the expected return of each action in each state.",
+      "difficulty": 3,
+      "id": "q_learning"
+    },
+    {
+      "name": "Policy Gradient Methods",
+      "domain": "Research and Advanced Topics",
+      "definition": "RL methods that directly optimize a parameterized policy by following the gradient of expected reward.",
+      "difficulty": 4,
+      "id": "policy_gradient"
+    },
+    {
+      "name": "Proximal Policy Optimization",
+      "domain": "Research and Advanced Topics",
+      "definition": "A policy-gradient algorithm that limits each update with a clipped objective to keep the policy stable.",
+      "difficulty": 5,
+      "id": "ppo"
+    },
+    {
+      "name": "Interpretability",
+      "domain": "Research and Advanced Topics",
+      "definition": "Methods for understanding why a model makes its predictions, such as saliency maps and feature attribution.",
+      "difficulty": 4,
+      "id": "interpretability"
+    },
+    {
+      "name": "Adversarial Examples",
+      "domain": "Research and Advanced Topics",
+      "definition": "Inputs with small crafted perturbations that cause a model to make confident mistakes.",
+      "difficulty": 4,
+      "id": "adversarial_examples"
+    },
+    {
+      "name": "State Space Models (Mamba)",
+      "domain": "Research and Advanced Topics",
+      "definition": "Sequence models based on linear recurrences over a hidden state, offering linear-time alternatives to attention.",
+      "difficulty": 5,
+      "id": "state_space_models"
+    },
+    {
+      "name": "Singular Value Decomposition",
+      "domain": "Core Machine Learning",
+      "definition": "Factorization of any matrix into rotations and a diagonal scaling; used for dimensionality reduction and low-rank approximation.",
+      "difficulty": 3,
+      "id": "svd"
+    },
+    {
+      "name": "Hyperparameter Tuning",
+      "domain": "Core Machine Learning",
+      "definition": "Searching for the best settings that are not learned during training, such as learning rate or tree depth, using validation performance.",
+      "difficulty": 2,
+      "id": "hyperparameter_tuning"
+    },
+    {
+      "name": "ROC Curve and AUC",
+      "domain": "Core Machine Learning",
+      "definition": "A curve of true-positive rate against false-positive rate across thresholds; the area under it summarizes ranking quality.",
+      "difficulty": 3,
+      "id": "roc_auc"
+    },
+    {
+      "name": "Jacobian and Hessian",
+      "domain": "Core Machine Learning",
+      "definition": "The Jacobian is the matrix of first derivatives of a vector-valued function; the Hessian is the matrix of second derivatives describing curvature.",
+      "difficulty": 3,
+      "id": "jacobian_hessian"
+    },
+    {
+      "name": "Gaussian Mixture Models",
+      "domain": "Core Machine Learning",
+      "definition": "A soft clustering model that represents data as a weighted mix of Gaussian distributions.",
+      "difficulty": 3,
+      "id": "gmm"
+    },
+    {
+      "name": "Expectation-Maximization",
+      "domain": "Core Machine Learning",
+      "definition": "An iterative method for fitting models with hidden variables by alternating between estimating them and re-maximizing the likelihood.",
+      "difficulty": 4,
+      "id": "em_algorithm"
+    },
+    {
+      "name": "t-SNE",
+      "domain": "Core Machine Learning",
+      "definition": "A nonlinear method that embeds high-dimensional data in 2D or 3D so that nearby points stay nearby, mainly for visualization.",
+      "difficulty": 3,
+      "id": "tsne"
+    },
+    {
+      "name": "Naive Bayes",
+      "domain": "Core Machine Learning",
+      "definition": "A probabilistic classifier that applies Bayes' theorem while assuming features are independent given the class.",
+      "difficulty": 2,
+      "id": "naive_bayes"
+    },
+    {
+      "name": "Kernel Trick",
+      "domain": "Core Machine Learning",
+      "definition": "Computing similarity in an implicit high-dimensional feature space using a kernel function, so linear methods can learn nonlinear boundaries.",
+      "difficulty": 4,
+      "id": "kernel_trick"
+    },
+    {
+      "name": "L1 Regularization (Lasso)",
+      "domain": "Core Machine Learning",
+      "definition": "Adding the sum of absolute weights to the loss, which pushes many weights exactly to zero and yields sparse models.",
+      "difficulty": 3,
+      "id": "l1_regularization"
+    },
+    {
+      "name": "Class Imbalance",
+      "domain": "Core Machine Learning",
+      "definition": "A dataset where some classes are far rarer than others, which makes plain accuracy misleading.",
+      "difficulty": 2,
+      "id": "class_imbalance"
+    },
+    {
+      "name": "DBSCAN",
+      "domain": "Core Machine Learning",
+      "definition": "A density-based clustering method that groups closely packed points and labels isolated points as noise.",
+      "difficulty": 3,
+      "id": "dbscan"
+    },
+    {
+      "name": "Feature Engineering",
+      "domain": "Core Machine Learning",
+      "definition": "Creating or transforming input variables so that they expose useful patterns to a model.",
+      "difficulty": 2,
+      "id": "feature_engineering"
+    },
+    {
+      "name": "Tanh",
+      "domain": "Deep Learning Foundations",
+      "definition": "An S-shaped activation that maps inputs to the range (-1, 1) and is zero-centered.",
+      "difficulty": 2,
+      "id": "tanh"
+    },
+    {
+      "name": "Leaky ReLU",
+      "domain": "Deep Learning Foundations",
+      "definition": "A ReLU variant that keeps a small slope for negative inputs so neurons do not die.",
+      "difficulty": 2,
+      "id": "leaky_relu"
+    },
+    {
+      "name": "Universal Approximation Theorem",
+      "domain": "Deep Learning Foundations",
+      "definition": "A network with one hidden layer and a nonlinear activation can approximate any continuous function on a bounded domain given enough units.",
+      "difficulty": 3,
+      "id": "universal_approximation"
+    },
+    {
+      "name": "VGG",
+      "domain": "Deep Learning Architectures",
+      "definition": "A CNN architecture built from stacks of small 3x3 convolutions that showed depth improves image recognition.",
+      "difficulty": 3,
+      "id": "vgg"
+    },
+    {
+      "name": "Semantic Segmentation",
+      "domain": "Deep Learning Architectures",
+      "definition": "Classifying every pixel of an image into a category.",
+      "difficulty": 4,
+      "id": "semantic_segmentation"
+    },
+    {
+      "name": "U-Net",
+      "domain": "Deep Learning Architectures",
+      "definition": "An encoder-decoder CNN with skip connections between matching resolutions, widely used for segmentation and diffusion denoising.",
+      "difficulty": 4,
+      "id": "unet"
+    },
+    {
+      "name": "Receptive Field",
+      "domain": "Deep Learning Architectures",
+      "definition": "The region of the input that can influence one neuron's activation; it grows with depth in a CNN.",
+      "difficulty": 3,
+      "id": "receptive_field"
+    },
+    {
+      "name": "Depthwise Separable Convolution",
+      "domain": "Deep Learning Architectures",
+      "definition": "Splitting a convolution into a per-channel spatial filter and a 1x1 channel mixer to greatly reduce computation.",
+      "difficulty": 4,
+      "id": "depthwise_separable_conv"
+    },
+    {
+      "name": "Bidirectional RNN",
+      "domain": "Deep Learning Architectures",
+      "definition": "Running one recurrent network forward and another backward over a sequence so each step sees both past and future context.",
+      "difficulty": 3,
+      "id": "bidirectional_rnn"
+    },
+    {
+      "name": "Graph Neural Network",
+      "domain": "Deep Learning Architectures",
+      "definition": "A network that updates each node's representation by aggregating messages from its neighbors in a graph.",
+      "difficulty": 4,
+      "id": "gnn"
+    },
+    {
+      "name": "TF-IDF",
+      "domain": "Modern AI and LLMs",
+      "definition": "A text weighting that scores a word higher when it is frequent in a document but rare across the corpus.",
+      "difficulty": 2,
+      "id": "tf_idf"
+    },
+    {
+      "name": "T5",
+      "domain": "Modern AI and LLMs",
+      "definition": "An encoder-decoder Transformer that casts every NLP task as text-to-text.",
+      "difficulty": 4,
+      "id": "t5"
+    },
+    {
+      "name": "Beam Search",
+      "domain": "Modern AI and LLMs",
+      "definition": "A decoding method that keeps the k most probable partial sequences at each step instead of just one.",
+      "difficulty": 3,
+      "id": "beam_search"
+    },
+    {
+      "name": "QLoRA",
+      "domain": "Modern AI and LLMs",
+      "definition": "LoRA fine-tuning on top of a base model quantized to 4 bits, greatly reducing memory use.",
+      "difficulty": 4,
+      "id": "qlora"
+    },
+    {
+      "name": "RMSNorm",
+      "domain": "Modern AI and LLMs",
+      "definition": "A simplified layer normalization that rescales activations by their root mean square without subtracting the mean.",
+      "difficulty": 4,
+      "id": "rmsnorm"
+    },
+    {
+      "name": "Multi-Query and Grouped-Query Attention",
+      "domain": "Modern AI and LLMs",
+      "definition": "Attention variants where several query heads share the same key and value heads, shrinking the KV cache.",
+      "difficulty": 5,
+      "id": "gqa"
+    },
+    {
+      "name": "Mixed-Precision Training",
+      "domain": "Modern AI and LLMs",
+      "definition": "Training with 16-bit numbers for most operations while keeping critical values in 32-bit, to save memory and time.",
+      "difficulty": 3,
+      "id": "mixed_precision"
+    },
+    {
+      "name": "Distributed Training",
+      "domain": "Modern AI and LLMs",
+      "definition": "Splitting training across many devices using data, model or pipeline parallelism.",
+      "difficulty": 4,
+      "id": "distributed_training"
+    },
+    {
+      "name": "CLIP",
+      "domain": "Modern AI and LLMs",
+      "definition": "A model trained contrastively on image-text pairs so that images and their captions share an embedding space.",
+      "difficulty": 4,
+      "id": "clip"
+    },
+    {
+      "name": "Reward Model",
+      "domain": "Modern AI and LLMs",
+      "definition": "A model trained on human preference comparisons to score how good a response is.",
+      "difficulty": 4,
+      "id": "reward_model"
+    },
+    {
+      "name": "Model Pruning",
+      "domain": "Modern AI and LLMs",
+      "definition": "Removing weights, neurons or heads that contribute little, to make a model smaller or faster.",
+      "difficulty": 4,
+      "id": "model_pruning"
+    },
+    {
+      "name": "Perplexity",
+      "domain": "Modern AI and LLMs",
+      "definition": "The exponential of a language model's average negative log-likelihood per token; lower means the model is less surprised by the text.",
+      "difficulty": 3,
+      "id": "perplexity"
+    },
+    {
+      "name": "Speculative Decoding",
+      "domain": "Modern AI and LLMs",
+      "definition": "A small draft model proposes several tokens that the large model verifies in one pass, speeding up generation without changing the output distribution.",
+      "difficulty": 5,
+      "id": "speculative_decoding"
+    },
+    {
+      "name": "GloVe",
+      "domain": "Modern AI and LLMs",
+      "definition": "A word embedding method trained on global word co-occurrence counts.",
+      "difficulty": 3,
+      "id": "glove"
+    },
+    {
+      "name": "Deep Q-Network",
+      "domain": "Research and Advanced Topics",
+      "definition": "Q-learning with a neural network estimating action values, stabilized by experience replay and a target network.",
+      "difficulty": 4,
+      "id": "dqn"
+    },
+    {
+      "name": "Meta-Learning",
+      "domain": "Research and Advanced Topics",
+      "definition": "Learning how to learn: training across many tasks so a model adapts quickly to new ones from few examples.",
+      "difficulty": 5,
+      "id": "meta_learning"
+    },
+    {
+      "name": "Catastrophic Forgetting",
+      "domain": "Research and Advanced Topics",
+      "definition": "A network losing previously learned abilities when trained on new data or tasks.",
+      "difficulty": 4,
+      "id": "catastrophic_forgetting"
+    },
+    {
+      "name": "Mechanistic Interpretability",
+      "domain": "Research and Advanced Topics",
+      "definition": "Reverse-engineering the circuits and features inside a network to explain how it computes its outputs.",
+      "difficulty": 5,
+      "id": "mechanistic_interpretability"
+    },
+    {
+      "name": "Federated Learning",
+      "domain": "Research and Advanced Topics",
+      "definition": "Training a shared model across many devices that keep their data local, exchanging only model updates.",
+      "difficulty": 4,
+      "id": "federated_learning"
+    }
+  ],
+  "edges": [
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "dot_product",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "matrices",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "linear_algebra",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "knn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "kmeans",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "embeddings",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vectors",
+      "target": "dbscan",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "matrices",
+      "target": "linear_algebra",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "matrices",
+      "target": "tensors",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "matrices",
+      "target": "mlp",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "matrices",
+      "target": "convolution",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "matrices",
+      "target": "query_key_value",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "matrices",
+      "target": "jacobian_hessian",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "matrices",
+      "target": "gnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "matrices",
+      "target": "forward_propagation",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "linear_algebra",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "cosine_similarity",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "dot_product",
+      "target": "cosine_similarity",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "svm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "neuron",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "dot_product",
+      "target": "neuron",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "convolution",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "attention_mechanism",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "scaled_dot_product_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "dot_product",
+      "target": "scaled_dot_product_attention",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "rope",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dot_product",
+      "target": "kernel_trick",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "linear_algebra",
+      "target": "eigen",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "linear_algebra",
+      "target": "lora",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "linear_algebra",
+      "target": "state_space_models",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "linear_algebra",
+      "target": "svd",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "eigen",
+      "target": "pca",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "eigen",
+      "target": "pca",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "eigen",
+      "target": "svd",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "derivatives",
+      "target": "gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "derivatives",
+      "target": "chain_rule",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "derivatives",
+      "target": "mle",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient",
+      "target": "gradient_descent",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient",
+      "target": "adversarial_examples",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gradient",
+      "target": "adversarial_examples",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient",
+      "target": "jacobian_hessian",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "chain_rule",
+      "target": "backpropagation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "chain_rule",
+      "target": "backpropagation",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "probability_basics",
+      "target": "expectation_variance",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "probability_basics",
+      "target": "gaussian_distribution",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "probability_basics",
+      "target": "bayes_theorem",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "probability_basics",
+      "target": "mle",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "probability_basics",
+      "target": "entropy",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "probability_basics",
+      "target": "language_modeling",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "probability_basics",
+      "target": "reinforcement_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gaussian_distribution",
+      "target": "vae",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gaussian_distribution",
+      "target": "vae",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gaussian_distribution",
+      "target": "diffusion_models",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gaussian_distribution",
+      "target": "diffusion_models",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gaussian_distribution",
+      "target": "gmm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gaussian_distribution",
+      "target": "weight_initialization",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "expectation_variance",
+      "target": "gaussian_distribution",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "expectation_variance",
+      "target": "bias_variance",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "expectation_variance",
+      "target": "pca",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "expectation_variance",
+      "target": "weight_initialization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "expectation_variance",
+      "target": "batch_normalization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "expectation_variance",
+      "target": "reinforcement_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "bayes_theorem",
+      "target": "naive_bayes",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mle",
+      "target": "cross_entropy_loss",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mle",
+      "target": "em_algorithm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "mle",
+      "target": "logistic_regression",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "entropy",
+      "target": "kl_divergence",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "entropy",
+      "target": "decision_trees",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "entropy",
+      "target": "decision_trees",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "entropy",
+      "target": "cross_entropy_loss",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "entropy",
+      "target": "llm_evaluation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "entropy",
+      "target": "perplexity",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "kl_divergence",
+      "target": "vae",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "kl_divergence",
+      "target": "vae",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "kl_divergence",
+      "target": "dpo",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "kl_divergence",
+      "target": "dpo",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "kl_divergence",
+      "target": "knowledge_distillation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "kl_divergence",
+      "target": "knowledge_distillation",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "kl_divergence",
+      "target": "tsne",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cosine_similarity",
+      "target": "embeddings",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cosine_similarity",
+      "target": "vector_database",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "cosine_similarity",
+      "target": "vector_database",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cosine_similarity",
+      "target": "contrastive_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "cosine_similarity",
+      "target": "contrastive_learning",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "feature_scaling",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "one_hot_encoding",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "data_splitting",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "linear_regression",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "overfitting",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "confusion_matrix",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "knn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "decision_trees",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "svm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "batch_size_epochs",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "naive_bayes",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "class_imbalance",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "supervised_learning",
+      "target": "feature_engineering",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "unsupervised_learning",
+      "target": "kmeans",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "unsupervised_learning",
+      "target": "dimensionality_reduction",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "unsupervised_learning",
+      "target": "self_supervised_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "unsupervised_learning",
+      "target": "dbscan",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "one_hot_encoding",
+      "target": "embeddings",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "data_splitting",
+      "target": "overfitting",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "data_splitting",
+      "target": "cross_validation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "data_splitting",
+      "target": "cross_validation",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "data_splitting",
+      "target": "hyperparameter_tuning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "linear_regression",
+      "target": "mse",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "linear_regression",
+      "target": "logistic_regression",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "linear_regression",
+      "target": "l2_regularization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mse",
+      "target": "gradient_descent",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mse",
+      "target": "loss_functions",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "mse",
+      "target": "linear_regression",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient_descent",
+      "target": "boosting",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient_descent",
+      "target": "backpropagation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient_descent",
+      "target": "sgd",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient_descent",
+      "target": "learning_rate",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient_descent",
+      "target": "weight_decay",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient_descent",
+      "target": "policy_gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gradient_descent",
+      "target": "meta_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gradient_descent",
+      "target": "linear_regression",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gradient_descent",
+      "target": "logistic_regression",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "logistic_regression",
+      "target": "neuron",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "logistic_regression",
+      "target": "linear_regression",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "logistic_regression",
+      "target": "naive_bayes",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "overfitting",
+      "target": "bias_variance",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "overfitting",
+      "target": "regularization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "overfitting",
+      "target": "dropout",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "overfitting",
+      "target": "early_stopping",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "overfitting",
+      "target": "data_augmentation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "overfitting",
+      "target": "transfer_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "regularization",
+      "target": "l2_regularization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "regularization",
+      "target": "l1_regularization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "l2_regularization",
+      "target": "weight_decay",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "l2_regularization",
+      "target": "regularization",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cross_validation",
+      "target": "hyperparameter_tuning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "cross_validation",
+      "target": "bias_variance",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "confusion_matrix",
+      "target": "precision_recall_f1",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "confusion_matrix",
+      "target": "roc_auc",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "precision_recall_f1",
+      "target": "roc_auc",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "precision_recall_f1",
+      "target": "class_imbalance",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "decision_trees",
+      "target": "ensemble_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "decision_trees",
+      "target": "random_forest",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "decision_trees",
+      "target": "random_forest",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "decision_trees",
+      "target": "boosting",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "ensemble_learning",
+      "target": "random_forest",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "ensemble_learning",
+      "target": "boosting",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "boosting",
+      "target": "random_forest",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "svm",
+      "target": "kernel_trick",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "kmeans",
+      "target": "gmm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dimensionality_reduction",
+      "target": "pca",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dimensionality_reduction",
+      "target": "autoencoder",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "dimensionality_reduction",
+      "target": "tsne",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "pca",
+      "target": "tsne",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tensors",
+      "target": "automatic_differentiation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tensors",
+      "target": "quantization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tensors",
+      "target": "mixed_precision",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "neuron",
+      "target": "perceptron",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "neuron",
+      "target": "activation_functions",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "neuron",
+      "target": "mlp",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "perceptron",
+      "target": "mlp",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "forward_propagation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "batch_normalization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "dropout",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "transfer_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "embeddings",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "cnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "residual_connections",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "rnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "autoencoder",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "gan",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "ffn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "policy_gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "interpretability",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "adversarial_examples",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "universal_approximation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "gnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "model_pruning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "mlp",
+      "target": "dqn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "activation_functions",
+      "target": "mlp",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "activation_functions",
+      "target": "mlp",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "activation_functions",
+      "target": "sigmoid",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "activation_functions",
+      "target": "relu",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "activation_functions",
+      "target": "softmax",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "activation_functions",
+      "target": "forward_propagation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "activation_functions",
+      "target": "tanh",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "activation_functions",
+      "target": "universal_approximation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "sigmoid",
+      "target": "softmax",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "sigmoid",
+      "target": "vanishing_gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "sigmoid",
+      "target": "logistic_regression",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "sigmoid",
+      "target": "lstm",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "sigmoid",
+      "target": "tanh",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "relu",
+      "target": "gelu",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "relu",
+      "target": "ffn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "relu",
+      "target": "ffn",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "relu",
+      "target": "leaky_relu",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "relu",
+      "target": "sigmoid",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gelu",
+      "target": "ffn",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "softmax",
+      "target": "attention_mechanism",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "softmax",
+      "target": "word2vec",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "softmax",
+      "target": "scaled_dot_product_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "softmax",
+      "target": "scaled_dot_product_attention",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "softmax",
+      "target": "next_token_prediction",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "softmax",
+      "target": "next_token_prediction",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "softmax",
+      "target": "decoding_strategies",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "softmax",
+      "target": "temperature",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "forward_propagation",
+      "target": "backpropagation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "forward_propagation",
+      "target": "weight_initialization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "loss_functions",
+      "target": "cross_entropy_loss",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "loss_functions",
+      "target": "backpropagation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "loss_functions",
+      "target": "reward_model",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cross_entropy_loss",
+      "target": "gan",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "cross_entropy_loss",
+      "target": "logistic_regression",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "cross_entropy_loss",
+      "target": "next_token_prediction",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "backpropagation",
+      "target": "automatic_differentiation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "backpropagation",
+      "target": "vanishing_gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "backpropagation",
+      "target": "exploding_gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "backpropagation",
+      "target": "bptt",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "backpropagation",
+      "target": "bptt",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "backpropagation",
+      "target": "mixed_precision",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "backpropagation",
+      "target": "distributed_training",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "automatic_differentiation",
+      "target": "backpropagation",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vanishing_gradient",
+      "target": "weight_initialization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vanishing_gradient",
+      "target": "residual_connections",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vanishing_gradient",
+      "target": "lstm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "exploding_gradient",
+      "target": "gradient_clipping",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "gradient_clipping",
+      "target": "rnn",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "weight_initialization",
+      "target": "mlp",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "sgd",
+      "target": "momentum",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "sgd",
+      "target": "rmsprop",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "sgd",
+      "target": "distributed_training",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "sgd",
+      "target": "federated_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "sgd",
+      "target": "gradient_descent",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "momentum",
+      "target": "adam",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "momentum",
+      "target": "adam",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "momentum",
+      "target": "sgd",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "rmsprop",
+      "target": "adam",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "rmsprop",
+      "target": "adam",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "adam",
+      "target": "adamw",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "adam",
+      "target": "rmsprop",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "adam",
+      "target": "sgd",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "adamw",
+      "target": "adam",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "adamw",
+      "target": "pretraining",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "learning_rate",
+      "target": "lr_schedules",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "lr_schedules",
+      "target": "pretraining",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "batch_size_epochs",
+      "target": "sgd",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "batch_size_epochs",
+      "target": "early_stopping",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "batch_normalization",
+      "target": "layer_normalization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "batch_normalization",
+      "target": "layer_normalization",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "layer_normalization",
+      "target": "transformer_block",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "layer_normalization",
+      "target": "transformer_block",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "layer_normalization",
+      "target": "rmsnorm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "layer_normalization",
+      "target": "batch_normalization",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "dropout",
+      "target": "mlp",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "weight_decay",
+      "target": "adamw",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "weight_decay",
+      "target": "adamw",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "data_augmentation",
+      "target": "cnn",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transfer_learning",
+      "target": "fine_tuning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "transfer_learning",
+      "target": "fine_tuning",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transfer_learning",
+      "target": "knowledge_distillation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transfer_learning",
+      "target": "meta_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "encoder_decoder",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "word2vec",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "positional_encoding",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "transformer_architecture",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "embeddings",
+      "target": "transformer_architecture",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "vector_database",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "rag",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "embeddings",
+      "target": "rag",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "contrastive_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "clip",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "embeddings",
+      "target": "glove",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "embeddings",
+      "target": "tf_idf",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "convolution",
+      "target": "padding_stride",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "convolution",
+      "target": "pooling",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "convolution",
+      "target": "cnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "convolution",
+      "target": "cnn",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "convolution",
+      "target": "receptive_field",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "convolution",
+      "target": "depthwise_separable_conv",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "padding_stride",
+      "target": "cnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "padding_stride",
+      "target": "cnn",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pooling",
+      "target": "cnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "pooling",
+      "target": "cnn",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pooling",
+      "target": "receptive_field",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "resnet",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "object_detection",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "vision_transformer",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "cnn",
+      "target": "vision_transformer",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "diffusion_models",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "vgg",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "semantic_segmentation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "unet",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cnn",
+      "target": "depthwise_separable_conv",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "residual_connections",
+      "target": "resnet",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "residual_connections",
+      "target": "resnet",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "residual_connections",
+      "target": "transformer_block",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "residual_connections",
+      "target": "transformer_block",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "resnet",
+      "target": "cnn",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vision_transformer",
+      "target": "multimodal_models",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "vision_transformer",
+      "target": "transformer_architecture",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "rnn",
+      "target": "bptt",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "rnn",
+      "target": "lstm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "rnn",
+      "target": "encoder_decoder",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "rnn",
+      "target": "state_space_models",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "rnn",
+      "target": "bidirectional_rnn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "rnn",
+      "target": "transformer_architecture",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "lstm",
+      "target": "gru",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "lstm",
+      "target": "rnn",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "gru",
+      "target": "lstm",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "encoder_decoder",
+      "target": "attention_mechanism",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "encoder_decoder",
+      "target": "cross_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "encoder_decoder",
+      "target": "t5",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "attention_mechanism",
+      "target": "query_key_value",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "attention_mechanism",
+      "target": "self_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "autoencoder",
+      "target": "vae",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "autoencoder",
+      "target": "latent_diffusion",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "autoencoder",
+      "target": "pca",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "vae",
+      "target": "autoencoder",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "gan",
+      "target": "vae",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "diffusion_models",
+      "target": "latent_diffusion",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "diffusion_models",
+      "target": "gan",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "latent_diffusion",
+      "target": "diffusion_models",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "positional_encoding",
+      "target": "transformer_architecture",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "positional_encoding",
+      "target": "transformer_architecture",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "positional_encoding",
+      "target": "rope",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "query_key_value",
+      "target": "scaled_dot_product_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "query_key_value",
+      "target": "kv_cache",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "query_key_value",
+      "target": "rope",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "query_key_value",
+      "target": "self_attention",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "scaled_dot_product_attention",
+      "target": "self_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "scaled_dot_product_attention",
+      "target": "flash_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "scaled_dot_product_attention",
+      "target": "multi_head_attention",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "self_attention",
+      "target": "causal_masking",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "self_attention",
+      "target": "multi_head_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "self_attention",
+      "target": "context_window",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "self_attention",
+      "target": "attention_mechanism",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "multi_head_attention",
+      "target": "cross_attention",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "multi_head_attention",
+      "target": "transformer_block",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "multi_head_attention",
+      "target": "transformer_block",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "multi_head_attention",
+      "target": "gqa",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "multi_head_attention",
+      "target": "self_attention",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "causal_masking",
+      "target": "transformer_architecture",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "causal_masking",
+      "target": "gpt",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "causal_masking",
+      "target": "kv_cache",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "cross_attention",
+      "target": "transformer_architecture",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "cross_attention",
+      "target": "attention_mechanism",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "ffn",
+      "target": "transformer_block",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "ffn",
+      "target": "transformer_block",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "ffn",
+      "target": "mixture_of_experts",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_block",
+      "target": "transformer_architecture",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "transformer_block",
+      "target": "transformer_architecture",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_block",
+      "target": "mixture_of_experts",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_architecture",
+      "target": "vision_transformer",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_architecture",
+      "target": "pretraining",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_architecture",
+      "target": "bert",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_architecture",
+      "target": "gpt",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_architecture",
+      "target": "t5",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_architecture",
+      "target": "clip",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "transformer_architecture",
+      "target": "mechanistic_interpretability",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tokenization",
+      "target": "bpe",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tokenization",
+      "target": "language_modeling",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tokenization",
+      "target": "context_window",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tokenization",
+      "target": "llm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "tokenization",
+      "target": "tf_idf",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "bpe",
+      "target": "gpt",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "language_modeling",
+      "target": "next_token_prediction",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "language_modeling",
+      "target": "perplexity",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "next_token_prediction",
+      "target": "pretraining",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "next_token_prediction",
+      "target": "gpt",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "next_token_prediction",
+      "target": "decoding_strategies",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "prompt_engineering",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "in_context_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "rag",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "scaling_laws",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "quantization",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "llm_evaluation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "hallucination",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "multimodal_models",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "llm_agents",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "llm",
+      "target": "speculative_decoding",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "bert",
+      "target": "transformer_architecture",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "bert",
+      "target": "gpt",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gpt",
+      "target": "llm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gpt",
+      "target": "kv_cache",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "gpt",
+      "target": "transformer_architecture",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pretraining",
+      "target": "bert",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pretraining",
+      "target": "gpt",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pretraining",
+      "target": "llm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pretraining",
+      "target": "fine_tuning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pretraining",
+      "target": "scaling_laws",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "pretraining",
+      "target": "t5",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "fine_tuning",
+      "target": "instruction_tuning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "fine_tuning",
+      "target": "peft",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "fine_tuning",
+      "target": "catastrophic_forgetting",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "fine_tuning",
+      "target": "rag",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "instruction_tuning",
+      "target": "rlhf",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "instruction_tuning",
+      "target": "reward_model",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "instruction_tuning",
+      "target": "fine_tuning",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "rlhf",
+      "target": "dpo",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "rlhf",
+      "target": "instruction_tuning",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "dpo",
+      "target": "rlhf",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "peft",
+      "target": "lora",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "peft",
+      "target": "fine_tuning",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "lora",
+      "target": "qlora",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "lora",
+      "target": "peft",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "prompt_engineering",
+      "target": "in_context_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "prompt_engineering",
+      "target": "llm_agents",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "prompt_engineering",
+      "target": "llm_agents",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "in_context_learning",
+      "target": "chain_of_thought",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "chain_of_thought",
+      "target": "in_context_learning",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "decoding_strategies",
+      "target": "temperature",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "decoding_strategies",
+      "target": "top_k_top_p",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "decoding_strategies",
+      "target": "beam_search",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "decoding_strategies",
+      "target": "speculative_decoding",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "rag",
+      "target": "llm_agents",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "vector_database",
+      "target": "rag",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "vector_database",
+      "target": "rag",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "quantization",
+      "target": "qlora",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "knowledge_distillation",
+      "target": "quantization",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "knowledge_distillation",
+      "target": "model_pruning",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "kv_cache",
+      "target": "gqa",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "kv_cache",
+      "target": "speculative_decoding",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "kv_cache",
+      "target": "gpt",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "flash_attention",
+      "target": "gpt",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "mixture_of_experts",
+      "target": "ffn",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "rope",
+      "target": "positional_encoding",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "self_supervised_learning",
+      "target": "pretraining",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "self_supervised_learning",
+      "target": "contrastive_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "contrastive_learning",
+      "target": "clip",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "contrastive_learning",
+      "target": "self_supervised_learning",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "reinforcement_learning",
+      "target": "rlhf",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "reinforcement_learning",
+      "target": "rlhf",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "reinforcement_learning",
+      "target": "q_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "reinforcement_learning",
+      "target": "policy_gradient",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "q_learning",
+      "target": "dqn",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "policy_gradient",
+      "target": "ppo",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "ppo",
+      "target": "policy_gradient",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "ppo",
+      "target": "rlhf",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "interpretability",
+      "target": "mechanistic_interpretability",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "state_space_models",
+      "target": "transformer_architecture",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "svd",
+      "target": "pca",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "svd",
+      "target": "lora",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "jacobian_hessian",
+      "target": "backpropagation",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "gmm",
+      "target": "em_algorithm",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "gmm",
+      "target": "kmeans",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "em_algorithm",
+      "target": "gmm",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "kernel_trick",
+      "target": "svm",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "l1_regularization",
+      "target": "regularization",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "l1_regularization",
+      "target": "l2_regularization",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "dbscan",
+      "target": "kmeans",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "tanh",
+      "target": "lstm",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "tanh",
+      "target": "rnn",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "leaky_relu",
+      "target": "relu",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "vgg",
+      "target": "cnn",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "semantic_segmentation",
+      "target": "unet",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "unet",
+      "target": "diffusion_models",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "depthwise_separable_conv",
+      "target": "convolution",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "bidirectional_rnn",
+      "target": "rnn",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "t5",
+      "target": "transformer_architecture",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "beam_search",
+      "target": "decoding_strategies",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "beam_search",
+      "target": "top_k_top_p",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "qlora",
+      "target": "lora",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "rmsnorm",
+      "target": "layer_normalization",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "gqa",
+      "target": "multi_head_attention",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "mixed_precision",
+      "target": "pretraining",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "distributed_training",
+      "target": "federated_learning",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "distributed_training",
+      "target": "pretraining",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "clip",
+      "target": "multimodal_models",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "reward_model",
+      "target": "rlhf",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "PART_OF",
+      "source": "reward_model",
+      "target": "rlhf",
+      "key": "PART_OF"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "model_pruning",
+      "target": "quantization",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "PREREQUISITE_OF",
+      "source": "perplexity",
+      "target": "llm_evaluation",
+      "key": "PREREQUISITE_OF"
+    },
+    {
+      "relation_type": "USED_IN",
+      "source": "perplexity",
+      "target": "llm_evaluation",
+      "key": "USED_IN"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "speculative_decoding",
+      "target": "decoding_strategies",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "glove",
+      "target": "word2vec",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "dqn",
+      "target": "q_learning",
+      "key": "EXTENDS"
+    },
+    {
+      "relation_type": "ALTERNATIVE_TO",
+      "source": "dqn",
+      "target": "policy_gradient",
+      "key": "ALTERNATIVE_TO"
+    },
+    {
+      "relation_type": "EXTENDS",
+      "source": "mechanistic_interpretability",
+      "target": "interpretability",
+      "key": "EXTENDS"
+    }
+  ]
+}

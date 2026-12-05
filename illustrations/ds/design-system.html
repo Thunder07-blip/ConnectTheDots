@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design system · Lesson renderer</title><link rel="stylesheet" href="assets/style.css">
+<style>
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.sw div{border-radius:14px;padding:14px;border:1px solid var(--border);background:var(--surface)}
+.sw i{display:block;height:46px;border-radius:10px;margin-bottom:10px}.sw b{display:block;font-size:14px}.sw span{font-size:12px;color:var(--muted)}.sw code{font-size:11.5px;color:var(--faint)}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:34px 0 14px}
+.node{display:inline-flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--c);border-radius:14px;padding:10px 14px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 10%,transparent)}
+.node i{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c) 22%,transparent);display:grid;place-items:center;color:var(--c);font-style:normal;font-weight:800}
+.node b{font-size:14px}.node small{display:block;color:var(--muted);font-size:11.5px}
+.rules{margin:0;padding-left:20px;color:#c9d1ea;line-height:1.8}
+</style></head><body><div class="demo-shell">
+<header class="demo-head"><div class="head-main"><a class="back" href="index.html">← All demos</a><div class="eyebrow">Foundation</div><h1>Design system reference</h1><p class="lead">Every demo imports these tokens. Choose libraries, then keep the look consistent by theming each one from this page.</p></div></header>
+<h2>Semantic colours: same colour = same kind of thing</h2>
+<div class="sw">
+<div><i style="background:#5b8cff"></i><b>Token / input</b><span>Raw text, token IDs</span><br><code>--token #5b8cff</code></div>
+<div><i style="background:#a78bfa"></i><b>Vector / embedding</b><span>Learned representations</span><br><code>--vector #a78bfa</code></div>
+<div><i style="background:#fbbf24"></i><b>Weight / attention</b><span>Scores, focus, parameters</span><br><code>--weight #fbbf24</code></div>
+<div><i style="background:#34d399"></i><b>Operation / known</b><span>Compute steps, mastered concepts</span><br><code>--op #34d399</code></div>
+<div><i style="background:#fb7185"></i><b>Output / loss</b><span>Predictions, error</span><br><code>--loss #fb7185</code></div>
+<div><i style="background:#22d3ee"></i><b>Focus / accent</b><span>Selection, hover, active step</span><br><code>--accent #22d3ee</code></div>
+</div>
+<h2>Surfaces</h2>
+<div class="sw"><div><i style="background:#0a0e1a"></i><b>bg</b><code>#0a0e1a</code></div><div><i style="background:#141a2e"></i><b>surface</b><code>#141a2e</code></div><div><i style="background:#1b2340"></i><b>surface-2</b><code>#1b2340</code></div><div><i style="background:#27304f"></i><b>border</b><code>#27304f</code></div><div><i style="background:#8e99bb"></i><b>muted text</b><code>#8e99bb</code></div></div>
+<h2>Node anatomy (used by React Flow, Mermaid classes, Graphviz clusters, Cytoscape)</h2>
+<div class="row" style="gap:18px"><div class="node" style="--c:#5b8cff"><i>T</i><div><b>Tokens</b><small>Words become numbers</small></div></div><div class="node" style="--c:#a78bfa"><i>V</i><div><b>Embedding</b><small>[n, 512]</small></div></div><div class="node" style="--c:#fbbf24"><i>A</i><div><b>Attention</b><small>softmax(QKᵀ/√d)V</small></div></div><div class="node" style="--c:#34d399"><i>+</i><div><b>Add &amp; Norm</b><small>keep original signal</small></div></div><div class="node" style="--c:#fb7185"><i>→</i><div><b>Next token</b><small>[n, vocab]</small></div></div></div>
+<h2>Type and controls</h2>
+<div class="panel"><div style="font-size:34px;font-weight:800;letter-spacing:-.02em">Heading 34 / 800</div><div style="font-size:20px;font-weight:700;margin-top:8px">Subheading 20 / 700</div><p style="color:#c9d1ea;font-size:15px;line-height:1.6;max-width:62ch">Body 15 / 400. System UI font stack, so nothing to download. Monospace is reserved for tensor shapes, code and maths. A handwritten stack is used only in the sketch style.</p>
+<div class="row"><button class="btn primary">Primary</button><button class="btn">Secondary</button><button class="btn active">Active</button><span class="chip">chip</span><span class="chip good">free</span><span class="chip paid">paid</span></div></div>
+<h2>Diagram rules</h2>
+<ol class="rules"><li>One idea per diagram, at most 7 nodes.</li><li>Reveal step by step instead of showing everything at once.</li><li>Colour only by meaning (table above), never decoratively.</li><li>Radius 14 for cards, 9 for small controls; 1.5–2.5 px strokes; muted grey edges.</li><li>Three depths for the same diagram: Intuition (plain words), Architecture (shapes), Math (formulas).</li><li>Numbers come from code, not from the LLM.</li></ol>
+</div></body></html>

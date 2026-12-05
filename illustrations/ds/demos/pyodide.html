@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pyodide (run Python in browser) · Design demos</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<div class="demo-shell"><header class="demo-head"><div class="head-main"><a class="back" href="../index.html">← All demos</a><div class="eyebrow">Code &amp; interactive · Tier 2</div><h1>Pyodide (run Python in browser)</h1><p class="lead">Edit and run real NumPy code client-side: compute attention for an exercise. Needs internet to load the runtime (~10 MB).</p>
+<div class="chips"><span class="chip">pyodide (CDN)</span><span class="chip good">Free · MPL-2.0</span><span class="chip">needs internet</span></div></div><button id="pick" class="pick" data-id="pyodide">☆ Add to shortlist</button></header>
+<main><div id="root" class="stage"></div></main>
+<section class="notes"><div class="note"><h3>Best for</h3><p>Exercises with no backend: students modify code and see real numbers.</p></div><div class="note"><h3>Watch out</h3><p>First load is slow. Heavy libs (PyTorch) are not available; NumPy is enough for most lessons.</p></div><div class="note"><h3>Install</h3><p><code>&lt;script> from jsDelivr CDN</code></p></div></section></div>
+<script src="../assets/shared.js"></script><script src="pyodide.js"></script></body></html>

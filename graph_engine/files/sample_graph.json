@@ -1,0 +1,639 @@
+{
+ "directed": true,
+ "multigraph": true,
+ "graph": {
+  "name": "sample"
+ },
+ "nodes": [
+  {
+   "id": "vectors",
+   "name": "Vectors",
+   "domain": "Core Machine Learning",
+   "difficulty": 1,
+   "definition": "Definition of vectors."
+  },
+  {
+   "id": "matrices",
+   "name": "Matrices",
+   "domain": "Core Machine Learning",
+   "difficulty": 1,
+   "definition": "Definition of matrices."
+  },
+  {
+   "id": "dot_product",
+   "name": "Dot Product",
+   "domain": "Core Machine Learning",
+   "difficulty": 1,
+   "definition": "Definition of dot_product."
+  },
+  {
+   "id": "derivatives",
+   "name": "Derivatives",
+   "domain": "Core Machine Learning",
+   "difficulty": 1,
+   "definition": "Definition of derivatives."
+  },
+  {
+   "id": "chain_rule",
+   "name": "Chain Rule",
+   "domain": "Core Machine Learning",
+   "difficulty": 2,
+   "definition": "Definition of chain_rule."
+  },
+  {
+   "id": "gradient",
+   "name": "Gradient",
+   "domain": "Core Machine Learning",
+   "difficulty": 2,
+   "definition": "Definition of gradient."
+  },
+  {
+   "id": "gradient_descent",
+   "name": "Gradient Descent",
+   "domain": "Core Machine Learning",
+   "difficulty": 2,
+   "definition": "Definition of gradient_descent."
+  },
+  {
+   "id": "probability_basics",
+   "name": "Probability Basics",
+   "domain": "Core Machine Learning",
+   "difficulty": 1,
+   "definition": "Definition of probability_basics."
+  },
+  {
+   "id": "supervised_learning",
+   "name": "Supervised Learning",
+   "domain": "Core Machine Learning",
+   "difficulty": 1,
+   "definition": "Definition of supervised_learning."
+  },
+  {
+   "id": "linear_regression",
+   "name": "Linear Regression",
+   "domain": "Core Machine Learning",
+   "difficulty": 1,
+   "definition": "Definition of linear_regression."
+  },
+  {
+   "id": "logistic_regression",
+   "name": "Logistic Regression",
+   "domain": "Core Machine Learning",
+   "difficulty": 2,
+   "definition": "Definition of logistic_regression."
+  },
+  {
+   "id": "neuron",
+   "name": "Neuron",
+   "domain": "Deep Learning Foundations",
+   "difficulty": 1,
+   "definition": "Definition of neuron."
+  },
+  {
+   "id": "perceptron",
+   "name": "Perceptron",
+   "domain": "Deep Learning Foundations",
+   "difficulty": 1,
+   "definition": "Definition of perceptron."
+  },
+  {
+   "id": "mlp",
+   "name": "Mlp",
+   "domain": "Deep Learning Foundations",
+   "difficulty": 2,
+   "definition": "Definition of mlp."
+  },
+  {
+   "id": "softmax",
+   "name": "Softmax",
+   "domain": "Deep Learning Foundations",
+   "difficulty": 2,
+   "definition": "Definition of softmax."
+  },
+  {
+   "id": "embeddings",
+   "name": "Embeddings",
+   "domain": "Deep Learning Foundations",
+   "difficulty": 3,
+   "definition": "Definition of embeddings."
+  },
+  {
+   "id": "backpropagation",
+   "name": "Backpropagation",
+   "domain": "Deep Learning Foundations",
+   "difficulty": 3,
+   "definition": "Definition of backpropagation."
+  },
+  {
+   "id": "layer_normalization",
+   "name": "Layer Normalization",
+   "domain": "Deep Learning Foundations",
+   "difficulty": 3,
+   "definition": "Definition of layer_normalization."
+  },
+  {
+   "id": "encoder_decoder",
+   "name": "Encoder Decoder",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of encoder_decoder."
+  },
+  {
+   "id": "attention_mechanism",
+   "name": "Attention Mechanism",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of attention_mechanism."
+  },
+  {
+   "id": "query_key_value",
+   "name": "Query Key Value",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of query_key_value."
+  },
+  {
+   "id": "scaled_dot_product_attention",
+   "name": "Scaled Dot Product Attention",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of scaled_dot_product_attention."
+  },
+  {
+   "id": "self_attention",
+   "name": "Self Attention",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of self_attention."
+  },
+  {
+   "id": "multi_head_attention",
+   "name": "Multi Head Attention",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 4,
+   "definition": "Definition of multi_head_attention."
+  },
+  {
+   "id": "cross_attention",
+   "name": "Cross Attention",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 4,
+   "definition": "Definition of cross_attention."
+  },
+  {
+   "id": "transformer_block",
+   "name": "Transformer Block",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 4,
+   "definition": "Definition of transformer_block."
+  },
+  {
+   "id": "transformer_architecture",
+   "name": "Transformer Architecture",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 4,
+   "definition": "Definition of transformer_architecture."
+  },
+  {
+   "id": "ffn",
+   "name": "Ffn",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of ffn."
+  },
+  {
+   "id": "residual_connections",
+   "name": "Residual Connections",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of residual_connections."
+  },
+  {
+   "id": "positional_encoding",
+   "name": "Positional Encoding",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of positional_encoding."
+  },
+  {
+   "id": "rnn",
+   "name": "Rnn",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of rnn."
+  },
+  {
+   "id": "lstm",
+   "name": "Lstm",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of lstm."
+  },
+  {
+   "id": "gru",
+   "name": "Gru",
+   "domain": "Deep Learning Architectures",
+   "difficulty": 3,
+   "definition": "Definition of gru."
+  },
+  {
+   "id": "tokenization",
+   "name": "Tokenization",
+   "domain": "Modern AI and LLMs",
+   "difficulty": 1,
+   "definition": "Definition of tokenization."
+  },
+  {
+   "id": "pretraining",
+   "name": "Pretraining",
+   "domain": "Modern AI and LLMs",
+   "difficulty": 3,
+   "definition": "Definition of pretraining."
+  },
+  {
+   "id": "gpt",
+   "name": "Gpt",
+   "domain": "Modern AI and LLMs",
+   "difficulty": 4,
+   "definition": "Definition of gpt."
+  },
+  {
+   "id": "llm",
+   "name": "Llm",
+   "domain": "Modern AI and LLMs",
+   "difficulty": 3,
+   "definition": "Definition of llm."
+  },
+  {
+   "id": "prompt_engineering",
+   "name": "Prompt Engineering",
+   "domain": "Modern AI and LLMs",
+   "difficulty": 2,
+   "definition": "Definition of prompt_engineering."
+  },
+  {
+   "id": "in_context_learning",
+   "name": "In Context Learning",
+   "domain": "Modern AI and LLMs",
+   "difficulty": 3,
+   "definition": "Definition of in_context_learning."
+  },
+  {
+   "id": "chain_of_thought",
+   "name": "Chain Of Thought",
+   "domain": "Modern AI and LLMs",
+   "difficulty": 3,
+   "definition": "Definition of chain_of_thought."
+  }
+ ],
+ "edges": [
+  {
+   "source": "vectors",
+   "target": "dot_product",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "matrices",
+   "target": "dot_product",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "derivatives",
+   "target": "chain_rule",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "derivatives",
+   "target": "gradient",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "gradient",
+   "target": "gradient_descent",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "supervised_learning",
+   "target": "linear_regression",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "linear_regression",
+   "target": "logistic_regression",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "probability_basics",
+   "target": "logistic_regression",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "logistic_regression",
+   "target": "neuron",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "neuron",
+   "target": "perceptron",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "perceptron",
+   "target": "mlp",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "logistic_regression",
+   "target": "softmax",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "mlp",
+   "target": "embeddings",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "tokenization",
+   "target": "embeddings",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "chain_rule",
+   "target": "backpropagation",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "mlp",
+   "target": "backpropagation",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "gradient_descent",
+   "target": "backpropagation",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "mlp",
+   "target": "layer_normalization",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "embeddings",
+   "target": "encoder_decoder",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "encoder_decoder",
+   "target": "attention_mechanism",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "attention_mechanism",
+   "target": "query_key_value",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "query_key_value",
+   "target": "scaled_dot_product_attention",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "softmax",
+   "target": "scaled_dot_product_attention",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "dot_product",
+   "target": "scaled_dot_product_attention",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "scaled_dot_product_attention",
+   "target": "self_attention",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "self_attention",
+   "target": "multi_head_attention",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "multi_head_attention",
+   "target": "cross_attention",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "cross_attention",
+   "target": "transformer_architecture",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "multi_head_attention",
+   "target": "transformer_block",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "ffn",
+   "target": "transformer_block",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "residual_connections",
+   "target": "transformer_block",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "layer_normalization",
+   "target": "transformer_block",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "transformer_block",
+   "target": "transformer_architecture",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "embeddings",
+   "target": "positional_encoding",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "positional_encoding",
+   "target": "transformer_architecture",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "mlp",
+   "target": "ffn",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "mlp",
+   "target": "residual_connections",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "mlp",
+   "target": "rnn",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "rnn",
+   "target": "lstm",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "rnn",
+   "target": "gru",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "transformer_architecture",
+   "target": "pretraining",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "pretraining",
+   "target": "gpt",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "gpt",
+   "target": "llm",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "llm",
+   "target": "prompt_engineering",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "prompt_engineering",
+   "target": "in_context_learning",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "in_context_learning",
+   "target": "chain_of_thought",
+   "relation_type": "PREREQUISITE_OF",
+   "key": "PREREQUISITE_OF"
+  },
+  {
+   "source": "lstm",
+   "target": "rnn",
+   "relation_type": "EXTENDS",
+   "key": "EXTENDS"
+  },
+  {
+   "source": "gru",
+   "target": "rnn",
+   "relation_type": "EXTENDS",
+   "key": "EXTENDS"
+  },
+  {
+   "source": "multi_head_attention",
+   "target": "self_attention",
+   "relation_type": "EXTENDS",
+   "key": "EXTENDS"
+  },
+  {
+   "source": "multi_head_attention",
+   "target": "transformer_block",
+   "relation_type": "PART_OF",
+   "key": "PART_OF"
+  },
+  {
+   "source": "ffn",
+   "target": "transformer_block",
+   "relation_type": "PART_OF",
+   "key": "PART_OF"
+  },
+  {
+   "source": "residual_connections",
+   "target": "transformer_block",
+   "relation_type": "PART_OF",
+   "key": "PART_OF"
+  },
+  {
+   "source": "layer_normalization",
+   "target": "transformer_block",
+   "relation_type": "PART_OF",
+   "key": "PART_OF"
+  },
+  {
+   "source": "transformer_block",
+   "target": "transformer_architecture",
+   "relation_type": "PART_OF",
+   "key": "PART_OF"
+  },
+  {
+   "source": "softmax",
+   "target": "scaled_dot_product_attention",
+   "relation_type": "USED_IN",
+   "key": "USED_IN"
+  },
+  {
+   "source": "dot_product",
+   "target": "scaled_dot_product_attention",
+   "relation_type": "USED_IN",
+   "key": "USED_IN"
+  },
+  {
+   "source": "positional_encoding",
+   "target": "transformer_architecture",
+   "relation_type": "USED_IN",
+   "key": "USED_IN"
+  },
+  {
+   "source": "gru",
+   "target": "lstm",
+   "relation_type": "ALTERNATIVE_TO",
+   "key": "ALTERNATIVE_TO"
+  }
+ ]
+}

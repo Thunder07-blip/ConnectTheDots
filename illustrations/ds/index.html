@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Renderer · Diagram library demos</title><link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:44px 22px 140px}
+h1{font-size:44px;letter-spacing:-.03em;margin:8px 0 10px;line-height:1.05}
+h1 span{background:linear-gradient(90deg,var(--token),var(--vector),var(--loss));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:70ch;line-height:1.6;margin:0 0 22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 18px}
+.tools input{background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:9px 16px;color:var(--text);min-width:240px;font-family:inherit}
+.f{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:99px;padding:7px 14px;font-size:13px;font-family:inherit}
+.f.on{color:var(--text);border-color:var(--accent);background:var(--surface-2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--border-2)}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 3px #22d3ee22}
+.thumb{height:170px;background:linear-gradient(135deg,#1b2340,#10162b);display:block;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumb .ph{display:grid;place-items:center;height:100%;color:var(--faint);font-size:13px;text-align:center;padding:16px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.card h3{margin:0;font-size:17px}.lib{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.card p{margin:0;color:#b8c1de;font-size:13.5px;line-height:1.5;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tier{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.actions{display:flex;gap:8px;margin-top:6px}
+.open{flex:1;text-align:center;padding:9px;border-radius:10px;background:linear-gradient(135deg,#2b6df0,#7c3aed);color:#fff;font-weight:600;font-size:13.5px}
+.open.ext{background:var(--surface-2);border:1px solid var(--border-2);color:var(--text)}
+.star{cursor:pointer;width:42px;border-radius:10px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--muted);font-size:18px}
+.card.sel .star{color:var(--weight);border-color:var(--weight)}
+.bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#101733ee;backdrop-filter:blur(10px);border:1px solid var(--border-2);border-radius:99px;padding:10px 12px 10px 22px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);z-index:5;max-width:94vw}
+.bar[hidden]{display:none}.bar b{color:var(--accent)}.bar .names{color:var(--muted);font-size:13px;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 6px}
+.tiers div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.45}.tiers b{display:block;color:var(--text);margin-bottom:3px}
+</style></head><body>
+<div class="wrap">
+  <div class="eyebrow">Lesson renderer · hackathon toolkit</div>
+  <h1>Pick your <span>diagram stack</span></h1>
+  <p class="sub">One small, live demo per library, all drawn in the same design system (shared palette, type and node anatomy), so you can compare them fairly. Open a demo, tap <b>☆</b> to shortlist, then copy your list from the bar at the bottom.</p>
+  <div class="tiers">
+    <div><b>Tier 1 · Typed templates</b>Hand-built, data-driven, best look</div><div><b>Tier 2 · Generic engines</b>Graph / chart from plain data</div><div><b>Tier 3 · DSLs</b>LLM writes text, library draws</div><div><b>Tier 4 · Sandbox</b>LLM writes the widget</div><div><b>Tier 5 · Art</b>Decorative illustration only</div>
+  </div>
+  <div class="tools"><input id="q" placeholder="Search libraries…"><span id="chips" class="row" style="gap:8px"></span></div>
+  <div class="grid" id="g"></div>
+</div>
+<div class="bar" id="bar" hidden><span><b id="n">0</b> shortlisted</span><span class="names" id="names"></span><button class="btn primary" id="copy">Copy list</button><button class="btn" id="clr">Clear</button></div>
+<script src="assets/shared.js"></script><script src="assets/manifest.js"></script>
+<script>
+const D=window.DEMOS, g=document.getElementById('g'); let cat='All', q='';
+const cats=['All',...new Set(D.map(d=>d.category))].sort((a,b)=>a==='All'?-1:b==='All'?1:a==='Design system'?-1:b==='Design system'?1:a.localeCompare(b));
+const chips=document.getElementById('chips');
+cats.forEach(c=>{const b=document.createElement('button');b.className='f'+(c===cat?' on':'');b.textContent=c;b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));draw();};chips.appendChild(b);});
+document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();draw();};
+const href=d=>d.id==='design-system'?'design-system.html':d.status==='external'?d.url:'demos/'+d.id+'.html';
+function draw(){
+  const picks=DSPicks.get(); g.innerHTML='';
+  D.filter(d=>(cat==='All'||d.category===cat)&&(d.title+d.lib+d.tagline+d.category).toLowerCase().includes(q)).forEach(d=>{
+    const ext=d.status==='external'; const el=document.createElement('div'); el.className='card'+(picks.includes(d.id)?' sel':'');
+    el.innerHTML=`<a class="thumb" href="${href(d)}" ${ext?'target="_blank" rel="noopener"':''}><img src="assets/thumbs/${d.id}.png" alt="" onerror="this.parentNode.innerHTML='<div class=ph>${ext?'External tool<br>not bundled':'Preview'}</div>'"></a>
+    <div class="body"><div class="cat">${d.category}</div><h3>${d.title}</h3><div class="lib">${d.lib}</div><p>${d.tagline}</p>
+    <div class="meta"><span class="tier">${d.tier?'Tier '+d.tier:'Foundation'}</span><span class="tier">${d.cost}</span>${d.status==='cdn'?'<span class="tier">needs internet</span>':''}${ext?'<span class="tier">not bundled</span>':''}</div>
+    <div class="actions"><a class="open ${ext?'ext':''}" href="${href(d)}" ${ext?'target="_blank" rel="noopener"':''}>${ext?'Visit website ↗':'Open demo →'}</a><button class="star" title="Shortlist">${picks.includes(d.id)?'★':'☆'}</button></div></div>`;
+    el.querySelector('.star').onclick=()=>{DSPicks.toggle(d.id);draw();}; g.appendChild(el);
+  }); bar();
+}
+function bar(){const p=DSPicks.get();const b=document.getElementById('bar');b.hidden=!p.length;document.getElementById('n').textContent=p.length;document.getElementById('names').textContent=p.map(id=>D.find(d=>d.id===id).title).join(' · ');}
+document.getElementById('clr').onclick=()=>{DSPicks.set([]);draw();};
+document.getElementById('copy').onclick=async e=>{const t=DSPicks.get().map(id=>{const d=D.find(x=>x.id===id);return `- ${d.title} (${d.lib}): ${d.install}`}).join('\n');try{await navigator.clipboard.writeText(t);}catch(_){prompt('Copy your shortlist:',t);}e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent='Copy list',1400);};
+window.addEventListener('pageshow',draw); draw();
+</script></body></html>

@@ -1,0 +1,103 @@
+Yes, your instinct is right. Almost nothing the LLM produces should be executable code. It produces either **parameters** for a component you built, or a **declarative spec** (JSON or a LaTeX string) that a library draws. Here's the plan on that basis.
+
+## 1. Three ways a visual gets produced
+
+| Mode | Who authors what | Your picks | Reliability |
+|---|---|---|---|
+| **A. Parameters only** | You build the component once. The LLM picks `template_id` and fills `props`. | D3 attention heatmap, Framer Motion token pipeline, Mafs vector/sigmoid, ECharts embedding scatter | Highest |
+| **B. Declarative spec** | The LLM writes a constrained JSON or string. A library renders it. | React Flow (nodes and edges), KaTeX (LaTeX string), Vega-Lite (chart spec) | High, with validation |
+| **C. Generated code** | The LLM writes HTML/JS and you run it in a sandbox. | Not in your shortlist, so skip it for the hackathon | Low |
+
+You don't need Mode C. A and B cover the ML teaching content.
+
+## 2. Which tool does which job
+
+| Concept the lesson needs | Renderer | Mode | LLM supplies |
+|---|---|---|---|
+| Architecture, pipelines, "how X connects to Y" | React Flow + ELK | B | `nodes[]`, `edges[]`, per-depth text |
+| Equations | KaTeX | B | LaTeX string and a list of terms to highlight by step |
+| Vectors, dot product, similarity, activations | Mafs | A | `template: vector_similarity`, initial vectors |
+| Attention or any matrix | D3 heatmap | A | `tokens[]` plus a matrix, which **code computes** |
+| Embedding space, clusters | ECharts | A | labelled points, which **code computes** |
+| Step-by-step "what happens to the data" | Framer Motion | A | an ordered list of steps with text and data |
+| Generic charts (loss curves, comparisons) | Vega-Lite | B | a Vega-Lite spec |
+
+**Vega-Lite or Recharts:** choose Vega-Lite and drop Recharts. Gemini writes Vega-Lite JSON more reliably than it fills Recharts props, and one central `config` themes every chart. Recharts only wins if you hand-build a fixed dashboard, which you aren't doing. ECharts already covers the rich interactive cases. If bundle size worries you, you could make ECharts the single chart engine, but Vega-Lite is the safer choice for LLM output.
+
+## 3. Orchestrator flow
+
+```
+Student goal + knowledge graph state
+   → Lesson planner (LLM): concepts, order, bridge points
+   → Lesson writer (LLM): blocks of text, equations, exercises
+   → Visual planner (LLM): for each concept pick a block type from the registry
+   → Data tools (Python, no LLM): compute matrices, embeddings, loss curves
+   → Spec/param generator (LLM): fill the schema for that block type
+   → Validator (Pydantic): schema, node limits, label lengths
+   → Repair loop: one retry with the validator's error message
+   → Fallback: simpler block type, then a plain text and icon card
+   → Renderer registry on the frontend
+```
+
+Two rules from this:
+1. **Numbers never come from the LLM.** Attention weights, similarity scores and embedding coordinates come from a NumPy tool (or a small real model for the demo sentence). The LLM only says *which* tokens and *which* focus word.
+2. **The visual planner chooses from a fixed menu**, not free text. That keeps orchestration deterministic.
+
+## 4. The contract
+
+Every block is one JSON object with `type`, `id`, `title`, `steps[]` and `data`. A few examples:
+
+```json
+{ "type":"flow", "id":"v1", "title":"Inside a Transformer block",
+  "depths":["intuition","architecture","math"],
+  "nodes":[{"id":"emb","label":"Embedding","kind":"vector","shape":"[n,512]","math":"E=W_e x","hint":"Each token becomes a vector"}],
+  "edges":[{"from":"emb","to":"att","style":"solid"}] }
+
+{ "type":"equation", "latex":"...", "steps":[{"caption":"Compare queries with keys","highlight":["t-q","t-k"]}] }
+
+{ "type":"heatmap", "tokens":["The","animal","it"], "matrix_ref":"tool:attn_001", "focus":"it" }
+
+{ "type":"chart", "engine":"vega-lite", "spec":{ } }
+
+{ "type":"embedding_scatter", "points_ref":"tool:emb_002", "groups":["Animals","Royalty"] }
+```
+
+`kind` maps to the design-system colours (token, vector, weight, op, loss), so the LLM never picks hex values. Anything marked `*_ref` is resolved by your backend from a tool result before the block reaches the client.
+
+## 5. Frontend integration
+
+- One `renderBlock(block)` function with a registry keyed by `type`, and a `FallbackCard` for unknown or invalid blocks.
+- Validate with Zod on the client as well as Pydantic on the server. An invalid block downgrades to a simpler type instead of showing an error.
+- Theme once: shared tokens in CSS, plus a `vegaConfig`, an ECharts theme and KaTeX CSS. No per-block styling.
+- Stream blocks one at a time so the lesson appears as it is generated.
+- Cache by `hash(block spec)`, and pre-generate the demo lesson so the live demo can't fail.
+
+## 6. Feasibility check
+
+| Piece | Effort | Risk | Note |
+|---|---|---|---|
+| KaTeX equation + highlight | Low | Low | Highlight classes are fixed; LLM only names them |
+| Framer Motion pipeline | Low | Low | One template, data-driven |
+| Mafs | Low | Low | Two or three templates, no LLM spec |
+| D3 heatmap | Medium | Low | One component, tool-computed matrix |
+| ECharts scatter | Low | Low | Points come from a tool |
+| Vega-Lite | Low | Medium | LLM specs sometimes invalid, so validate and repair |
+| React Flow + ELK | Medium-high | Medium | Layout is automatic, but cap nodes at 7–8 and label length |
+
+## 7. Build order for the hackathon
+
+1. **Foundation:** design tokens, block schemas (Pydantic and Zod), registry, and the fallback card.
+2. **Safe wins:** KaTeX, Framer Motion pipeline, Mafs templates. These make the lesson page look finished early.
+3. **Core diagram:** React Flow + ELK with the three-depth toggle, wired to Gemini structured output.
+4. **Data visuals:** the NumPy attention tool, D3 heatmap, ECharts embedding scatter.
+5. **Generic charts:** Vega-Lite with the validator and one-retry repair loop.
+6. **Demo hardening:** pre-generate the Transformer lesson, add loading states, and rehearse the fallback path.
+
+## 8. Risks
+
+- **LLM drifts from the schema.** Use Gemini structured output with the JSON schema, plus validation and one repair retry.
+- **Ugly auto layouts.** Limit nodes and label length in the validator.
+- **Too many block types.** Start with six or seven. Each new type needs a schema, a renderer and a test.
+- **Bundle weight.** Lazy-load ECharts, Vega and React Flow per block type.
+
+Decision for you: want me to write the actual schemas (Pydantic and Zod), the registry, and the Gemini prompts for the visual planner next? That would be the contract your orchestrator and frontend both build against.

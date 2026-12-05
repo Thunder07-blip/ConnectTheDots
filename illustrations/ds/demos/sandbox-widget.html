@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandboxed generative widget · Design demos</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<div class="demo-shell"><header class="demo-head"><div class="head-main"><a class="back" href="../index.html">← All demos</a><div class="eyebrow">Code &amp; interactive · Tier 4</div><h1>Sandboxed generative widget</h1><p class="lead">What an LLM-written interactive widget looks like when safely isolated (temperature slider for softmax).</p>
+<div class="chips"><span class="chip">iframe sandbox + srcdoc</span><span class="chip good">Free</span></div></div><button id="pick" class="pick" data-id="sandbox-widget">☆ Add to shortlist</button></header>
+<main><div id="root" class="stage"></div></main>
+<section class="notes"><div class="note"><h3>Best for</h3><p>Long-tail concepts you did not pre-build. Gemini writes HTML/JS; you run it isolated.</p></div><div class="note"><h3>Watch out</h3><p>Always sandbox (no same-origin) + CSP. Quality varies, so keep it as the fallback tier.</p></div><div class="note"><h3>Install</h3><p><code>no dependency</code></p></div></section></div>
+<script src="../assets/shared.js"></script><script src="sandbox-widget.js"></script></body></html>
