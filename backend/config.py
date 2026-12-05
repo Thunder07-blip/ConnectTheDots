@@ -41,6 +41,8 @@ class Settings:
     personas_json: Path = field(default_factory=lambda: ROOT / "personas" / "personas.json")
     db_path: str = field(default_factory=lambda: os.getenv("CTD_DB", "/tmp/ctd.sqlite3" if os.getenv("VERCEL") else str(ROOT / "backend" / "ctd.sqlite3")))
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", "") or os.getenv("GOOGLE_API_KEY", ""))
+    # Extra keys tried in order when the primary is rate-limited or rejected (comma-separated).
+    gemini_backup_keys: Tuple[str, ...] = field(default_factory=lambda: _csv("GEMINI_API_KEY_BACKUP", ""))
     # Tiers are configuration. Defaults are Flash-class models that work on the free tier.
     fast_model: str = field(default_factory=lambda: os.getenv("GEMINI_FAST_MODEL", "gemini-2.5-flash"))
     strong_model: str = field(default_factory=lambda: os.getenv("GEMINI_STRONG_MODEL", "gemini-3.5-flash"))

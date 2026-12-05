@@ -69,6 +69,21 @@ class GeminiLLM:
         self._cool: Dict[str, float] = {}
         self._lock = threading.Lock()
 
+    def _keys(self) -> List[str]:
+        return [k for k in (self.s.gemini_api_key, *self.s.gemini_backup_keys) if k]
+
+    def _key(self) -> str:
+        keys = self._keys()
+        return keys[getattr(self, "_key_i", 0) % len(keys)]
+
+    def _rotate_key(self) -> bool:
+        """Switch to the next API key once per key per request. Returns False when every key was tried."""
+        if self._tried_keys >= len(self._keys()):
+            return False
+        self._tried_keys += 1
+        self._key_i = getattr(self, "_key_i", 0) + 1
+        return True
+
     def models_for(self, tier: str) -> List[str]:
         first = self.s.strong_model if tier == "strong" else self.s.fast_model
         chain = [first, *self.s.fallback_models]
@@ -99,12 +114,13 @@ class GeminiLLM:
         }
         errors: List[str] = []
         attempts = 0
+        self._tried_keys = 1
         for model in self.models_for(tier):
             for retry in range(2):
                 attempts += 1
                 try:
                     r = self.client.post(f"{self.BASE}/{model}:generateContent", json=body,
-                                         headers={"x-goog-api-key": self.s.gemini_api_key})
+                                         headers={"x-goog-api-key": self._key()})
                 except Exception as exc:  # network error / timeout: next model
                     errors.append(f"{model}: {type(exc).__name__}")
                     break
@@ -124,6 +140,8 @@ class GeminiLLM:
                     return out
                 code = r.status_code
                 errors.append(f"{model}: HTTP {code}")
+                if code in (401, 403, 429) and self._rotate_key():
+                    continue  # same model, next API key
                 if code in (429, 500, 503) and retry == 0:
                     time.sleep(1.2)
                     continue
