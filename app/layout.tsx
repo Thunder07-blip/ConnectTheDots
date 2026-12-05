@@ -1,12 +1,29 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--display" });
-const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--body" });
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "ConnectTheDots AI — Learn anything by connecting what you already know",
-  description: "A personalized AI teacher for advanced ML and Deep Learning. Interactive demo.",
+  title: { default: "ConnectTheDots AI · Learn ML from what you already know", template: "%s · ConnectTheDots AI" },
+  description: "A personalized AI tutor for machine learning and deep learning. It verifies what you know, maps the missing prerequisites and bridges every new idea to familiar concepts.",
 };
+
+export const viewport: Viewport = { themeColor: "#0b0b12", colorScheme: "dark" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en"><body className={`${display.variable} ${body.variable}`}>{children}</body></html>);
+  return (
+    <html lang="en" className={`dark ${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+      <body className="min-h-dvh">
+        <TooltipProvider delayDuration={200}>
+          {children}
+          <Toaster position="bottom-right" richColors closeButton />
+        </TooltipProvider>
+      </body>
+    </html>
+  );
 }
