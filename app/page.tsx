@@ -77,6 +77,11 @@ export default function Home() {
                   Start learning <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </MovingBorderButton>
               </Link>
+              <Link href="/papers"
+                className="group inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-indigo-400/10 px-6 py-3.5 text-[15px] font-medium text-indigo-100 shadow-[0_0_32px_-8px_rgba(129,140,248,.55)] transition-all hover:border-indigo-300/70 hover:bg-indigo-400/15">
+                <BookOpen className="size-4" /> Research papers explained
+                <span className="rounded-full bg-indigo-400/20 px-2 py-0.5 text-[11px] font-semibold">20</span>
+              </Link>
               <Button asChild variant="ghost" size="lg" className="rounded-full text-muted-foreground">
                 <a href="#how">See how it works</a>
               </Button>

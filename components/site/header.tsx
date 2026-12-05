@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { GraduationCap, LayoutDashboard } from "lucide-react";
+import { BookOpen, GraduationCap, LayoutDashboard } from "lucide-react";
 import { api } from "@/lib/api";
 import type { Health } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ import { ThemeToggle } from "@/lib/theme";
 const NAV = [
   { href: "/learn", label: "Learn", icon: GraduationCap },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/papers", label: "Papers", icon: BookOpen },
 ];
 
 export function useHealth() {
