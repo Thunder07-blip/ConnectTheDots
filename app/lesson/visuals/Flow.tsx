@@ -72,7 +72,7 @@ export default function Flow({ b }: { b: B }) {
       <svg viewBox={`0 0 ${g.width} ${g.height}`} className="lv-svg" role="img" aria-label={b.alt}>
         <defs>
           <marker id={`ah-${b.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 1 L9 5 L0 9z" fill="#5b6b87" />
+            <path d="M0 1 L9 5 L0 9z" fill="#7c82a6" />
           </marker>
         </defs>
         {b.edges.map((e, i) => {
@@ -82,7 +82,7 @@ export default function Flow({ b }: { b: B }) {
           const dim = hover && !(hover === e.from || hover === e.to);
           return (
             <g key={i} opacity={dim ? 0.2 : 1}>
-              <path d={`M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2 - 2}`} fill="none" stroke="#5b6b87" strokeWidth={1.6}
+              <path d={`M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2 - 2}`} fill="none" stroke="#6b7194" strokeWidth={1.6}
                 strokeDasharray={e.style === "dashed" ? "5 4" : undefined} markerEnd={`url(#ah-${b.id})`} />
               {e.label && <text x={(x1 + x2) / 2 + 6} y={my - 2} className="lv-edge">{e.label}</text>}
             </g>

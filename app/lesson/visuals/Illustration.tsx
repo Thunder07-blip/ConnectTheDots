@@ -32,7 +32,7 @@ function Art({ id }: { id: IllustrationTemplate }) {
             <rect width={110} height={56} rx={12} fill={[KIND.neutral, KIND.token, KIND.op, KIND.vector][i].fill} stroke={[KIND.neutral, KIND.token, KIND.op, KIND.vector][i].stroke} strokeWidth={1.6} />
             <text x={55} y={24} textAnchor="middle" className="lv-nlabel">{l}</text>
             <text x={55} y={42} textAnchor="middle" className="lv-nsub">{["“bank”", "bank", "3041", "[0.2, −0.7 …]"][i]}</text>
-            {i < 3 && <path d="M116 28h16m0 0-6-5m6 5-6 5" stroke="#5b6b87" strokeWidth={1.8} fill="none" strokeLinecap="round" />}
+            {i < 3 && <path d="M116 28h16m0 0-6-5m6 5-6 5" stroke="#7c82a6" strokeWidth={1.8} fill="none" strokeLinecap="round" />}
           </g>
         ))}
         {[0.5, 0.9, 0.3, 0.7, 0.2, 0.8].map((h, i) => <rect key={i} x={430 + i * 16} y={150 - h * 44} width={11} height={h * 44} rx={3} fill={KIND.vector.stroke} opacity={0.8} />)}

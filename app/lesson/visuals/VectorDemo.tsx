@@ -30,9 +30,9 @@ export default function VectorDemo({ b }: { b: B }) {
   return (
     <figure className="lv-fig lv-vec" aria-label={b.alt}>
       <svg ref={svg} viewBox={`0 0 ${S} ${S}`} className="lv-svg sq" role="img" aria-label={b.alt} style={{ touchAction: "none" }}>
-        <rect width={S} height={S} rx={14} fill="#f7f9fd" stroke="#d6deec" />
-        {[-3, -2, -1, 1, 2, 3].map(t => <g key={t}><line x1={S / 2 + t * U} x2={S / 2 + t * U} y1={0} y2={S} stroke="#e4eaf5" /><line y1={S / 2 - t * U} y2={S / 2 - t * U} x1={0} x2={S} stroke="#e4eaf5" /></g>)}
-        <line x1={0} x2={S} y1={S / 2} y2={S / 2} stroke="#8794ad" /><line y1={0} y2={S} x1={S / 2} x2={S / 2} stroke="#8794ad" />
+        <rect width={S} height={S} rx={14} fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" />
+        {[-3, -2, -1, 1, 2, 3].map(t => <g key={t}><line x1={S / 2 + t * U} x2={S / 2 + t * U} y1={0} y2={S} stroke="rgba(255,255,255,0.06)" /><line y1={S / 2 - t * U} y2={S / 2 - t * U} x1={0} x2={S} stroke="rgba(255,255,255,0.06)" /></g>)}
+        <line x1={0} x2={S} y1={S / 2} y2={S / 2} stroke="rgba(255,255,255,0.25)" /><line y1={0} y2={S} x1={S / 2} x2={S / 2} stroke="rgba(255,255,255,0.25)" />
         <line x1={S / 2} y1={S / 2} x2={ax} y2={ay} stroke={KIND.vector.stroke} strokeWidth={3} strokeLinecap="round" />
         <line x1={S / 2} y1={S / 2} x2={cx} y2={cy} stroke={KIND.weight.stroke} strokeWidth={3} strokeLinecap="round" />
         <circle cx={ax} cy={ay} r={11} fill={KIND.vector.stroke} style={{ cursor: "grab" }} onPointerDown={drag(setA)} tabIndex={0} aria-label="Vector A handle" />

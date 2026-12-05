@@ -26,8 +26,8 @@ export default function Heatmap({ b }: { b: B }) {
             <text x={LEFT - 8} y={TOP + i * CELL + CELL / 2 + 4} textAnchor="end" className={"lv-tick" + (i === row ? " strong" : "")}>{t}</text>
             {M[i].map((v, j) => (
               <rect key={j} x={LEFT + j * CELL} y={TOP + i * CELL} width={CELL - 2} height={CELL - 2} rx={5}
-                fill="#d98a0b" fillOpacity={0.06 + 0.94 * (v / max)}
-                stroke={i === row ? "#14213d" : cell && cell[0] === i && cell[1] === j ? "#3b4cca" : "transparent"} strokeWidth={i === row ? 1.4 : 1.8}
+                fill="#fbbf24" fillOpacity={0.06 + 0.94 * (v / max)}
+                stroke={i === row ? "#e0e7ff" : cell && cell[0] === i && cell[1] === j ? "#818cf8" : "transparent"} strokeWidth={i === row ? 1.4 : 1.8}
                 onMouseEnter={() => setCell([i, j])} onMouseLeave={() => setCell(null)}>
                 <title>{`${t} → ${tokens[j]}: ${v.toFixed(3)}`}</title>
               </rect>

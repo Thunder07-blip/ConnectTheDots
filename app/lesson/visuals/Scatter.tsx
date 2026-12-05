@@ -29,13 +29,13 @@ export default function Scatter({ b }: { b: B }) {
   return (
     <figure className="lv-fig" aria-label={b.alt}>
       <svg viewBox={`0 0 ${W} ${H}`} className="lv-svg" role="img" aria-label={b.alt}>
-        <rect x={1} y={1} width={W - 2} height={H - 2} rx={14} fill="#f7f9fd" stroke="#d6deec" />
-        {hot !== null && [...near].map(i => <line key={i} x1={sx(pts[hot].x)} y1={sy(pts[hot].y)} x2={sx(pts[i].x)} y2={sy(pts[i].y)} stroke="#14213d" strokeDasharray="3 3" opacity={0.5} />)}
+        <rect x={1} y={1} width={W - 2} height={H - 2} rx={14} fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" />
+        {hot !== null && [...near].map(i => <line key={i} x1={sx(pts[hot].x)} y1={sy(pts[hot].y)} x2={sx(pts[i].x)} y2={sy(pts[i].y)} stroke="#c7d2fe" strokeDasharray="3 3" opacity={0.5} />)}
         {pts.map((p, i) => {
           const dim = hot !== null && hot !== i && !near.has(i);
           return (
             <g key={i} opacity={dim ? 0.25 : 1} tabIndex={0} onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)}>
-              <circle cx={sx(p.x)} cy={sy(p.y)} r={hot === i ? 9 : 7} fill={color(p.group)} stroke="#fff" strokeWidth={2} />
+              <circle cx={sx(p.x)} cy={sy(p.y)} r={hot === i ? 9 : 7} fill={color(p.group)} stroke="#0b0b12" strokeWidth={2} />
               <text x={sx(p.x) + 11} y={sy(p.y) + 4} className="lv-tick">{p.label}</text>
             </g>
           );

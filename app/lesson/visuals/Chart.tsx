@@ -37,7 +37,7 @@ export default function Chart({ b }: { b: B }) {
     <figure className="lv-fig" aria-label={b.alt}>
       <svg viewBox={`0 0 ${W} ${H}`} className="lv-svg" role="img" aria-label={b.alt}>
         {yt.map(v => (
-          <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#d6deec" /><text x={L - 8} y={Y(v) + 4} textAnchor="end" className="lv-tick">{v}</text></g>
+          <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="rgba(255,255,255,0.08)" /><text x={L - 8} y={Y(v) + 4} textAnchor="end" className="lv-tick">{v}</text></g>
         ))}
         {(numericX ? ticks(xmin, xmax, 6) : xs).map(x => (
           <text key={String(x)} x={X(x)} y={H - BT + 18} textAnchor="middle" className="lv-tick">{String(x)}</text>
