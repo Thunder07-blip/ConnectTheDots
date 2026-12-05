@@ -4,7 +4,23 @@
 
 ConnectTheDots AI is a personalized AI tutor for Machine Learning and Deep Learning. Instead of teaching from a fixed syllabus or taking self-reported knowledge at face value, it verifies what a learner truly understands, maps the missing prerequisites to a target topic (such as **Transformers**), and bridges each new idea to familiar concepts—explicitly naming where every analogy breaks down.
 
-> **Demo Note:** This repository contains the interactive, front-end-only hackathon prototype built with Next.js, React, and TypeScript. Tutor responses, knowledge checks, and concept state updates run locally using scripted structured blocks in [`app/data.ts`](app/data.ts) (no backend or live LLM API calls required).
+## Quick start
+
+```bash
+cp .env.example .env      # optional: add GEMINI_API_KEY for live lessons
+npm run dev               # installs everything on first run, then opens http://localhost:3000
+```
+
+Requirements: Node 18.18+ and Python 3.10+ (or [uv](https://docs.astral.sh/uv/)). With no API key, the app runs fully on a deterministic offline generator.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | FastAPI orchestrator (:8000) + Next.js app (:3000) with hot reload |
+| `npm start` | Production build + serve |
+| `npm run setup` | Install npm + Python dependencies only |
+| `npm test` | Backend + graph-engine tests (pytest) and TypeScript type-check |
+
+**Stack:** Next.js 16, React 19, Tailwind v4, shadcn/ui, Aceternity-style effects, motion, React Flow · FastAPI orchestrator (pipelines P0–P6, Gemini jobs J1–J8, model fallback chain, validators, retriever, SQLite learner store, per-request trace). See [orchestration.md](orchestration.md).
 
 ---
 

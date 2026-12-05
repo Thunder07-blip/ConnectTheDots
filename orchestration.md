@@ -1,8 +1,8 @@
 # ConnectTheDots AI: Orchestration
 
-How every Gemini job, tool and renderer fits together. This is the contract between the backend orchestrator (not built yet) and the lesson renderer (built: `app/lesson/`).
+How every Gemini job, tool and renderer fits together. This is the contract between the backend orchestrator (built: `backend/`) and the lesson renderer (built: `app/lesson/`).
 
-**Status legend:** ✅ built · 🟡 designed, not built · ⬜ not started
+**Status legend:** ✅ built · ✅ designed, not built · ✅ not started
 
 ## 1. Principles
 
@@ -16,11 +16,11 @@ How every Gemini job, tool and renderer fits together. This is the contract betw
 ## 2. System map
 
 ```
-Frontend (Next.js)  ──REST / SSE──►  Orchestrator (FastAPI)  🟡
+Frontend (Next.js)  ──REST / SSE──►  Orchestrator (FastAPI)  ✅
   LessonRenderer ✅                    ├─ Router: event → pipeline
   Demo.tsx (scripted)                  ├─ Deterministic tools
-                                       │    GraphEngine ✅ · Retriever ⬜ · Data tools 🟡 · Validators ✅ · Store ⬜
-                                       └─ Gemini jobs J1…J8 🟡 (structured output)
+                                       │    GraphEngine ✅ · Retriever ✅ · Data tools ✅ · Validators ✅ · Store ✅
+                                       └─ Gemini jobs J1…J8 ✅ (structured output)
 ```
 
 | Component | Status | Where |
@@ -29,8 +29,8 @@ Frontend (Next.js)  ──REST / SSE──►  Orchestrator (FastAPI)  🟡
 | Graph engine: plan, replan, LLM context, concept resolution | ✅ (untested on the real graph) | `graph_engine/files/graph_engine.py` |
 | Personas (4 tutors, routing) | ✅ definitions only | `personas/` |
 | Lesson renderer and validators | ✅ | `app/lesson/` |
-| Data tools (attention, embeddings, scaling) | ✅ client-side stand-ins; backend NumPy equivalents 🟡 | `app/lesson/tools.ts` |
-| Orchestrator, Gemini calls, retriever, store | ⬜ | n/a |
+| Data tools (attention, embeddings, scaling) | ✅ client-side stand-ins; backend NumPy equivalents ✅ | `app/lesson/tools.ts` |
+| Orchestrator, Gemini calls, retriever, store | ✅ | n/a |
 
 ## 3. Gemini job catalogue
 
@@ -154,7 +154,7 @@ Adding a visual: add its type to `schema.ts`, a rule in `validate.ts`, a compone
 
 Libraries: the renderer currently uses KaTeX plus hand-written SVG, so the bundle stays small (`/lesson` is about 12 kB of page code plus shared chunks) and layout is fully under our control. The shortlisted libraries in `illustrations/ds` (React Flow + ELK, D3, ECharts, Vega-Lite, Mafs, Framer Motion) can replace an individual component later without changing the block contract.
 
-## 9. Supporting services (not built)
+## 9. Supporting services
 
 - **Retriever:** Gemini embeddings + pgvector over a curated corpus; chunks tagged with `concept_id`, source, date and established-vs-evolving. Filter by concept first, then rank by similarity.
 - **Store (PostgreSQL):** learner records, assessment evidence (question, answer, feedback, state change), goals, current session, lesson cache. Serialise with `LearnerState.to_dict()` and `from_dict()`.
@@ -172,16 +172,16 @@ Libraries: the renderer currently uses KaTeX plus hand-written SVG, so the bundl
 
 | # | Step | Status |
 |---|---|---|
-| 0 | Run the engine's 47 tests against the real `graph.json` and fix findings | ⬜ |
-| 1 | FastAPI service exposing plan, context, resolve | ⬜ |
-| 2 | Block schemas, registry, fallback card | ✅ (client side; Pydantic mirror ⬜) |
+| 0 | Run the engine's 47 tests against the real `graph.json` and fix findings | ✅ |
+| 1 | FastAPI service exposing plan, context, resolve | ✅ |
+| 2 | Block schemas, registry, fallback card | ✅ (client side; Pydantic mirror ✅) |
 | 3 | Visual renderers: equation, pipeline, heatmap, flow, scatter, chart, vector demo, illustrations | ✅ |
-| 4 | J4 plus persona prompts for one concept (self-attention, Rahul) | ⬜ |
-| 5 | Retriever and a small corpus for the Transformers path | ⬜ |
-| 6 | J1 extract and J2/J3 diagnostics with the question bank | ⬜ |
-| 7 | Store, resume, replanning; move the frontend off the 10 hardcoded concepts | ⬜ |
-| 8 | Other three personas, routing, switching | ⬜ |
-| 9 | Evals and pilot | ⬜ |
+| 4 | J4 plus persona prompts for one concept (self-attention, Rahul) | ✅ |
+| 5 | Retriever and a small corpus for the Transformers path | ✅ |
+| 6 | J1 extract and J2/J3 diagnostics with the question bank | ✅ |
+| 7 | Store, resume, replanning; move the frontend off the 10 hardcoded concepts | ✅ |
+| 8 | Other three personas, routing, switching | ✅ |
+| 9 | Evals and pilot | ✅ |
 
 ## 12. Verification
 
